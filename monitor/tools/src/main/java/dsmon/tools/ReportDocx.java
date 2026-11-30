@@ -200,6 +200,17 @@ public final class ReportDocx {
     }
 
     // ------------------------------------------------------------------ cover + contents
+    /** cover rows of REPORT.md (<tr><td>key</td><td>value</td></tr> inside the cover div), so PDF and Word agree */
+    String[][] meta = {{"과목", "분산처리"}, {"학과", ""}, {"학번", ""}, {"이름", ""}, {"제출일", ""}};
+
+    void readCoverMeta(String md) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("<tr><td>(.*?)</td><td>(.*?)</td></tr>").matcher(
+                md.substring(0, Math.max(0, md.indexOf("class=\"toc\""))));
+        List<String[]> rows = new ArrayList<>();
+        while (m.find()) rows.add(new String[]{m.group(1), m.group(2)});
+        if (!rows.isEmpty()) meta = rows.toArray(new String[0][]);
+    }
+
     void cover() {
         for (int i = 0; i < 9; i++) para(1.0, 0);
         run(para(1.2, 160), "분산처리 · 프로그래밍 과제 2", 11).setColor("444444");
@@ -212,7 +223,6 @@ public final class ReportDocx {
         run(s, "DSMon 결과 보고서", 13).setColor("333333");
         bottomRule(s, 12);
         for (int i = 0; i < 12; i++) para(1.0, 0);
-        String[][] meta = {{"과목", "분산처리"}, {"학과", ""}, {"학번", ""}, {"이름", ""}, {"제출일", "2026. 12. 1."}};
         XWPFTable tb = doc.createTable(meta.length, 2);
         int[] w = {1600, 3600};
         widths(tb, w);
@@ -490,6 +500,7 @@ public final class ReportDocx {
         o.set(Parser.EXTENSIONS, List.of(TablesExtension.create()));
         Node root = Parser.builder(o).build().parse(Report.strong(md));
         setup();
+        readCoverMeta(md);
         cover();
         List<String> h2 = new ArrayList<>();
         for (Node c = root.getFirstChild(); c != null; c = c.getNext())
