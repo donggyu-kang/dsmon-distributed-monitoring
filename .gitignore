@@ -17,3 +17,6 @@ report/REPORT.html
 
 # runtime state of the fault injector
 results/.partition-*.json
+
+# submission package (built locally, not part of the repository)
+submission/
