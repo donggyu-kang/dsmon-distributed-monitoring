@@ -482,6 +482,33 @@ public final class Figures {
         System.out.print(sb);
     }
 
+    /** one row per run: injection / detection / removal / recovery time (KST) and false positives */
+    static void runTable(Map<String, List<JsonNode>> runs, Map<String, List<JsonNode>> mvm) throws Exception {
+        java.time.format.DateTimeFormatter f = java.time.format.DateTimeFormatter.ofPattern("MM-dd HH:mm:ss")
+                .withZone(java.time.ZoneId.of("Asia/Seoul"));
+        java.time.format.DateTimeFormatter hms = java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss")
+                .withZone(java.time.ZoneId.of("Asia/Seoul"));
+        java.util.function.Function<JsonNode, String> t = n -> n == null || !n.isNumber() ? "–"
+                : hms.format(java.time.Instant.ofEpochMilli((long) (n.asDouble() * 1000)));
+        StringBuilder sb = new StringBuilder("| 실험 | 회차 | 주입 시점 | 탐지 시점 (지연) | 장애 제거 시점 | 복구 인지 시점 (지연) | 오탐 | 원인에 귀속된 증상 |\n|---|---|---|---|---|---|---|---|\n");
+        Map<String, List<JsonNode>> all = new LinkedHashMap<>();
+        for (String n : ORDER) if (runs.containsKey(n)) all.put(n, runs.get(n));
+        mvm.forEach((k, v) -> all.put(k + " (VM)", v));
+        all.forEach((name, rs) -> {
+            for (JsonNode r : rs) {
+                Double d = num(r.get("detect_delay_s")), rc = num(r.get("recovery_delay_s"));
+                sb.append(String.format("| %s | %s | %s | %s | %s | %s | %d | %d |%n", name.replace("_", " "), r.path("rep").asText(),
+                        f.format(java.time.Instant.ofEpochMilli((long) (r.path("t_inject").asDouble() * 1000))),
+                        r.path("detected").asBoolean() ? t.apply(r.get("t_detect")) + String.format(" (%.1f초)", d) : "미탐",
+                        t.apply(r.get("t_recover")),
+                        rc != null ? t.apply(r.get("t_resolved")) + String.format(" (%.1f초)", rc) : "–",
+                        r.path("unexpected").size(), r.path("symptoms").size()));
+            }
+        });
+        Files.writeString(FIG.resolve("run_table.md"), sb.toString());
+        System.out.println("  table run_table.md (" + all.values().stream().mapToInt(List::size).sum() + " runs)");
+    }
+
     public static void main(String[] args) throws Exception {
         Map<String, List<JsonNode>> runs = loadRuns(RES.resolve("experiments"));
         Map<String, List<JsonNode>> mvm = loadRuns(RES.resolve("experiments_multivm"));
@@ -491,7 +518,7 @@ public final class Figures {
         for (var e : mvm.entrySet()) {
             try { timeline(e.getKey(), e.getValue().get(0), "VM_"); } catch (Exception ex) { System.out.println("timeline failed " + e.getKey() + ": " + ex); }
         }
-        if (!runs.isEmpty() || !mvm.isEmpty()) { delays(runs, mvm); table(runs, mvm); userImpact(runs); }
+        if (!runs.isEmpty() || !mvm.isEmpty()) { delays(runs, mvm); table(runs, mvm); runTable(runs, mvm); userImpact(runs); }
         accuracy();
         overhead();
         ingest();
