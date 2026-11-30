@@ -20,3 +20,6 @@ results/.partition-*.json
 
 # submission package (built locally, not part of the repository)
 submission/
+
+# raw screen recording (the converted mp4 is kept)
+report/video/*.webm

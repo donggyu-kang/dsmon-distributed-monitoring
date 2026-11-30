@@ -201,7 +201,7 @@ public final class ReportDocx {
 
     // ------------------------------------------------------------------ cover + contents
     /** cover rows of REPORT.md (<tr><td>key</td><td>value</td></tr> inside the cover div), so PDF and Word agree */
-    String[][] meta = {{"과목", "분산처리"}, {"학과", ""}, {"학번", ""}, {"이름", ""}, {"제출일", ""}};
+    String[][] meta = {{"과목", "분산처리"}, {"학과", ""}, {"이름", ""}, {"제출일", ""}};
 
     void readCoverMeta(String md) {
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("<tr><td>(.*?)</td><td>(.*?)</td></tr>").matcher(

@@ -26,6 +26,7 @@ public final class Main {
             case "multivm" -> MultiVm.main(rest);
             case "figures" -> Figures.main(rest);
             case "report" -> Report.main(rest);
+            case "demo" -> Demo.main(rest);
             default -> usage();
         }
     }
