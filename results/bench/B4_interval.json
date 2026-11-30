@@ -1,0 +1,64 @@
+[ {
+  "probe_interval_s" : 1,
+  "rep" : 1,
+  "detect_delay_s" : 7.924,
+  "onset_delay_s" : 6.928,
+  "recovery_delay_s" : 6.926,
+  "unexpected" : 0
+}, {
+  "probe_interval_s" : 1,
+  "rep" : 2,
+  "detect_delay_s" : 8.411,
+  "onset_delay_s" : 7.412,
+  "recovery_delay_s" : 6.401,
+  "unexpected" : 0
+}, {
+  "probe_interval_s" : 1,
+  "rep" : 3,
+  "detect_delay_s" : 6.231,
+  "onset_delay_s" : 5.232,
+  "recovery_delay_s" : 8.224,
+  "unexpected" : 0
+}, {
+  "probe_interval_s" : 2,
+  "rep" : 1,
+  "detect_delay_s" : 6.727,
+  "onset_delay_s" : 5.728,
+  "recovery_delay_s" : 7.722,
+  "unexpected" : 0
+}, {
+  "probe_interval_s" : 2,
+  "rep" : 2,
+  "detect_delay_s" : 7.328,
+  "onset_delay_s" : 6.328,
+  "recovery_delay_s" : 8.333,
+  "unexpected" : 0
+}, {
+  "probe_interval_s" : 2,
+  "rep" : 3,
+  "detect_delay_s" : 6.44,
+  "onset_delay_s" : 5.44,
+  "recovery_delay_s" : 7.438,
+  "unexpected" : 0
+}, {
+  "probe_interval_s" : 4,
+  "rep" : 1,
+  "detect_delay_s" : 7.994,
+  "onset_delay_s" : 6.994,
+  "recovery_delay_s" : 6.989,
+  "unexpected" : 0
+}, {
+  "probe_interval_s" : 4,
+  "rep" : 2,
+  "detect_delay_s" : 7.271,
+  "onset_delay_s" : 6.271,
+  "recovery_delay_s" : 8.297,
+  "unexpected" : 0
+}, {
+  "probe_interval_s" : 4,
+  "rep" : 3,
+  "detect_delay_s" : 8.175,
+  "onset_delay_s" : 7.176,
+  "recovery_delay_s" : 7.172,
+  "unexpected" : 1
+} ]

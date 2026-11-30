@@ -1,0 +1,178 @@
+orders cleared 13:25:21
+===== accuracy
+{"injected_ms":0,"probe_l7_med":0.753,"probe_tcp_med":0.126,"n_probe":30,"passive_p50":1.2195,"passive_p95":3.145,"n_passive":162,"syn_rtt_med":0.048,"n_syn":162}
+{"injected_ms":25,"probe_l7_med":25.465,"probe_tcp_med":25.269,"n_probe":30,"passive_p50":76.541,"passive_p95":78.81,"n_passive":139,"syn_rtt_med":25.118,"n_syn":145}
+{"injected_ms":50,"probe_l7_med":50.568,"probe_tcp_med":50.349,"n_probe":29,"passive_p50":151.8585,"passive_p95":154.025,"n_passive":130,"syn_rtt_med":50.1435,"n_syn":134}
+{"injected_ms":100,"probe_l7_med":100.53200000000001,"probe_tcp_med":100.2715,"n_probe":28,"passive_p50":301.593,"passive_p95":311.837,"n_passive":103,"syn_rtt_med":100.111,"n_syn":107}
+{"injected_ms":200,"probe_l7_med":200.62,"probe_tcp_med":200.329,"n_probe":28,"passive_p50":601.753,"passive_p95":1405.122,"n_passive":71,"syn_rtt_med":200.109,"n_syn":75}
+{"injected_ms":400,"probe_l7_med":400.498,"probe_tcp_med":400.283,"n_probe":21,"passive_p50":1201.6644999999999,"passive_p95":2805.267,"n_passive":40,"syn_rtt_med":400.1225,"n_syn":48}
+{"injected_ms":800,"probe_l7_med":800.4605,"probe_tcp_med":800.3145,"n_probe":16,"passive_p50":2401.664,"passive_p95":2412.427,"n_passive":19,"syn_rtt_med":800.116,"n_syn":25}
+saved B1_accuracy
+===== overhead
+{"containers_on_node":7,"extra":0,"agent_cpu_cores_mean":0.014586666666666666,"agent_cpu_p95":0.0187,"agent_mem_mb":80.293359375,"cycle_ms_med":2.21,"report_ms_med":1.97,"sniffers":6,"probe_targets":14}
+{"containers_on_node":17,"extra":10,"agent_cpu_cores_mean":0.047343333333333334,"agent_cpu_p95":0.0861,"agent_mem_mb":98.5296875,"cycle_ms_med":11.0,"report_ms_med":4.5600000000000005,"sniffers":16,"probe_targets":24}
+{"containers_on_node":27,"extra":20,"agent_cpu_cores_mean":0.05148666666666667,"agent_cpu_p95":0.0875,"agent_mem_mb":117.88463541666667,"cycle_ms_med":11.655,"report_ms_med":2.995,"sniffers":26,"probe_targets":34}
+{"containers_on_node":47,"extra":40,"agent_cpu_cores_mean":0.09553333333333333,"agent_cpu_p95":0.1492,"agent_mem_mb":155.97005208333334,"cycle_ms_med":16.5,"report_ms_med":3.5,"sniffers":46,"probe_targets":54}
+saved B2_overhead
+===== ingest
+{"events_per_report":0,"threads":1,"reports":4018,"reports_per_s":200.9,"events_per_s":0.0,"lat_p50_ms":1.951554,"lat_p99_ms":66.720333,"errors":0,"server_ingest_ms_p50":0.08034706115722656,"server_ingest_ms_p99":0.41299343109130976,"payload_kb":6.4306640625}
+{"events_per_report":0,"threads":4,"reports":5620,"reports_per_s":281.0,"events_per_s":0.0,"lat_p50_ms":2.468003,"lat_p99_ms":102.358381,"errors":0,"server_ingest_ms_p50":0.09751319885253906,"server_ingest_ms_p99":73.79912853240974,"payload_kb":6.4306640625}
+{"events_per_report":0,"threads":16,"reports":9000,"reports_per_s":450.0,"events_per_s":0.0,"lat_p50_ms":5.304866,"lat_p99_ms":681.16359,"errors":0,"server_ingest_ms_p50":0.08440017700195312,"server_ingest_ms_p99":93.40996503829963,"payload_kb":6.4306640625}
+{"events_per_report":100,"threads":1,"reports":3515,"reports_per_s":175.75,"events_per_s":17575.0,"lat_p50_ms":1.534358,"lat_p99_ms":68.105812,"errors":0,"server_ingest_ms_p50":0.13971328735351562,"server_ingest_ms_p99":80.14279365539551,"payload_kb":25.5458984375}
+{"events_per_report":100,"threads":4,"reports":6309,"reports_per_s":315.45,"events_per_s":31545.0,"lat_p50_ms":1.483175,"lat_p99_ms":86.207884,"errors":0,"server_ingest_ms_p50":0.09894371032714844,"server_ingest_ms_p99":1.1702322959899918,"payload_kb":25.5458984375}
+{"events_per_report":100,"threads":16,"reports":15712,"reports_per_s":785.6,"events_per_s":78560.0,"lat_p50_ms":4.335037,"lat_p99_ms":282.921347,"errors":0,"server_ingest_ms_p50":0.12111663818359375,"server_ingest_ms_p99":85.9869432449341,"payload_kb":25.5458984375}
+{"events_per_report":500,"threads":1,"reports":3463,"reports_per_s":173.15,"events_per_s":86575.0,"lat_p50_ms":2.164126,"lat_p99_ms":50.682947,"errors":0,"server_ingest_ms_p50":0.26798248291015625,"server_ingest_ms_p99":58.77585411071923,"payload_kb":102.03125}
+{"events_per_report":500,"threads":4,"reports":6157,"reports_per_s":307.85,"events_per_s":153925.0,"lat_p50_ms":2.667412,"lat_p99_ms":102.694752,"errors":0,"server_ingest_ms_p50":0.2633333206176758,"server_ingest_ms_p99":70.48138141632083,"payload_kb":102.03125}
+{"events_per_report":500,"threads":16,"reports":3347,"reports_per_s":167.35,"events_per_s":83675.0,"lat_p50_ms":9.88886,"lat_p99_ms":1165.790462,"errors":0,"server_ingest_ms_p50":0.32579898834228516,"server_ingest_ms_p99":961.1816430091889,"payload_kb":102.03125}
+{"events_per_report":2000,"threads":1,"reports":650,"reports_per_s":32.5,"events_per_s":65000.0,"lat_p50_ms":4.904727,"lat_p99_ms":1085.830867,"errors":0,"server_ingest_ms_p50":0.6209611892700195,"server_ingest_ms_p99":961.1816430091889,"payload_kb":388.84765625}
+{"events_per_report":2000,"threads":4,"reports":1568,"reports_per_s":78.4,"events_per_s":156800.0,"lat_p50_ms":6.322151,"lat_p99_ms":1505.755802,"errors":0,"server_ingest_ms_p50":0.7985830307006836,"server_ingest_ms_p99":977.9145383834837,"payload_kb":388.84765625}
+{"events_per_report":2000,"threads":16,"reports":1750,"reports_per_s":87.5,"events_per_s":175000.0,"lat_p50_ms":100.048043,"lat_p99_ms":1126.662207,"errors":0,"server_ingest_ms_p50":1.1477470397949219,"server_ingest_ms_p99":997.4187469482421,"payload_kb":388.84765625}
+saved B3_ingest
+orders cleared 13:43:58
+===== interval
+  agents restarted with PROBE_INTERVAL=1 (exit 1) open /work/monitor-java/docker-compose.yml: no such file or directory
+
+=== E2b_hang #iv1_1: payment process frozen with SIGSTOP (port open, no reply; runtime still 'running')
+  injected (stopped 1 procs)
+  detected after 7.92s: payment not responding to probes from 2/3 nodes
+  fault removed
+  recovery detected 6.93s after fault removal
+  symptoms=2 unexpected=0 aftershock=0 -> /work/results/bench/B4_runs/E2b_hang_iv1_1.json
+{"probe_interval_s":1,"rep":1,"detect_delay_s":7.924,"onset_delay_s":6.928,"recovery_delay_s":6.926,"unexpected":0}
+
+=== E2b_hang #iv1_2: payment process frozen with SIGSTOP (port open, no reply; runtime still 'running')
+  injected (stopped 1 procs)
+  detected after 8.41s: payment not responding to probes from 3/3 nodes
+  fault removed
+  recovery detected 6.40s after fault removal
+  symptoms=3 unexpected=0 aftershock=0 -> /work/results/bench/B4_runs/E2b_hang_iv1_2.json
+{"probe_interval_s":1,"rep":2,"detect_delay_s":8.411,"onset_delay_s":7.412,"recovery_delay_s":6.401,"unexpected":0}
+
+=== E2b_hang #iv1_3: payment process frozen with SIGSTOP (port open, no reply; runtime still 'running')
+  injected (stopped 1 procs)
+  detected after 6.23s: payment not responding to probes from 3/3 nodes
+  fault removed
+  recovery detected 8.22s after fault removal
+  symptoms=2 unexpected=0 aftershock=0 -> /work/results/bench/B4_runs/E2b_hang_iv1_3.json
+{"probe_interval_s":1,"rep":3,"detect_delay_s":6.231,"onset_delay_s":5.232,"recovery_delay_s":8.224,"unexpected":0}
+  agents restarted with PROBE_INTERVAL=2 (exit 1) open /work/monitor-java/docker-compose.yml: no such file or directory
+
+=== E2b_hang #iv2_1: payment process frozen with SIGSTOP (port open, no reply; runtime still 'running')
+  injected (stopped 1 procs)
+  detected after 6.73s: payment not responding to probes from 2/3 nodes
+  fault removed
+  recovery detected 7.72s after fault removal
+  symptoms=4 unexpected=0 aftershock=0 -> /work/results/bench/B4_runs/E2b_hang_iv2_1.json
+{"probe_interval_s":2,"rep":1,"detect_delay_s":6.727,"onset_delay_s":5.728,"recovery_delay_s":7.722,"unexpected":0}
+
+=== E2b_hang #iv2_2: payment process frozen with SIGSTOP (port open, no reply; runtime still 'running')
+  injected (stopped 1 procs)
+  detected after 7.33s: payment not responding to probes from 2/3 nodes
+  fault removed
+  recovery detected 8.33s after fault removal
+  symptoms=2 unexpected=0 aftershock=0 -> /work/results/bench/B4_runs/E2b_hang_iv2_2.json
+{"probe_interval_s":2,"rep":2,"detect_delay_s":7.328,"onset_delay_s":6.328,"recovery_delay_s":8.333,"unexpected":0}
+
+=== E2b_hang #iv2_3: payment process frozen with SIGSTOP (port open, no reply; runtime still 'running')
+  injected (stopped 1 procs)
+  detected after 6.44s: payment not responding to probes from 2/3 nodes
+  fault removed
+  recovery detected 7.44s after fault removal
+  symptoms=2 unexpected=0 aftershock=0 -> /work/results/bench/B4_runs/E2b_hang_iv2_3.json
+{"probe_interval_s":2,"rep":3,"detect_delay_s":6.44,"onset_delay_s":5.44,"recovery_delay_s":7.438,"unexpected":0}
+  agents restarted with PROBE_INTERVAL=4 (exit 1) open /work/monitor-java/docker-compose.yml: no such file or directory
+
+=== E2b_hang #iv4_1: payment process frozen with SIGSTOP (port open, no reply; runtime still 'running')
+  injected (stopped 1 procs)
+  detected after 7.99s: payment not responding to probes from 3/3 nodes
+  fault removed
+  recovery detected 6.99s after fault removal
+  symptoms=7 unexpected=0 aftershock=0 -> /work/results/bench/B4_runs/E2b_hang_iv4_1.json
+{"probe_interval_s":4,"rep":1,"detect_delay_s":7.994,"onset_delay_s":6.994,"recovery_delay_s":6.989,"unexpected":0}
+
+=== E2b_hang #iv4_2: payment process frozen with SIGSTOP (port open, no reply; runtime still 'running')
+  injected (stopped 1 procs)
+  detected after 7.27s: payment not responding to probes from 2/3 nodes
+  fault removed
+  recovery detected 8.30s after fault removal
+  symptoms=4 unexpected=0 aftershock=0 -> /work/results/bench/B4_runs/E2b_hang_iv4_2.json
+{"probe_interval_s":4,"rep":2,"detect_delay_s":7.271,"onset_delay_s":6.271,"recovery_delay_s":8.297,"unexpected":0}
+
+=== E2b_hang #iv4_3: payment process frozen with SIGSTOP (port open, no reply; runtime still 'running')
+  injected (stopped 1 procs)
+  detected after 8.18s: payment not responding to probes from 3/3 nodes
+  fault removed
+  recovery detected 7.17s after fault removal
+  symptoms=3 unexpected=1 aftershock=0 -> /work/results/bench/B4_runs/E2b_hang_iv4_3.json
+{"probe_interval_s":4,"rep":3,"detect_delay_s":8.175,"onset_delay_s":7.176,"recovery_delay_s":7.172,"unexpected":1}
+  agents restarted with PROBE_INTERVAL=2 (exit 1) open /work/monitor-java/docker-compose.yml: no such file or directory
+saved B4_interval
+orders cleared 13:54:23
+===== soak
+soak: 13 incidents, probes 1/25200 failed
+   critical orders CPU 98% of limit | cause 
+   warning communication failure front-end -> orders | cause svc:orders
+   critical orders latency 1517 ms (threshold 751 ms) | cause 
+   critical orders error rate 18% (6/33 requests) | cause edge:front-end->orders
+   warning orders latency 607 ms (threshold 576 ms) | cause 
+   warning orders error rate 12% (4/33 requests) | cause 
+   critical orders latency 733 ms (threshold 420 ms) | cause 
+   warning orders CPU 54% of limit | cause 
+   critical slow calls front-end -> orders: p95 733 ms | cause svc:orders
+   critical orders latency 3194 ms (threshold 250 ms) | cause svc:payment
+   critical payment latency 3179 ms (threshold 250 ms) | cause svc:payment
+   critical slow calls orders -> payment: p95 3179 ms | cause svc:payment
+   critical slow calls front-end -> orders: p95 3194 ms | cause svc:orders
+saved B5_soak
+orders cleared 14:14:32
+  shot overview_normal
+  shot map_normal
+Exception in thread "main" com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (/tmp/playwright-java-8798514003478778172/package/lib/server/progress.js:75:26)
+    at Frame._callOnElementOnceMatches (/tmp/playwright-java-8798514003478778172/package/lib/server/frames.js:1479:23)
+    at Frame.dispatchEvent (/tmp/playwright-java-8798514003478778172/package/lib/server/frames.js:708:16)
+    at FrameDispatcher.dispatchEvent (/tmp/playwright-java-8798514003478778172/package/lib/server/dispatchers/frameDispatcher.js:110:24)
+    at FrameDispatcher._handleCommand (/tmp/playwright-java-8798514003478778172/package/lib/server/dispatchers/dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (/tmp/playwright-java-8798514003478778172/package/lib/server/dispatchers/dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator("#topo g[transform]").filter(new Locator.FilterOptions().setHas(locator("text").filter(new Locator.FilterOptions().setHasText(Pattern.compile("^\\Qorders\\E$"))))).first()
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.dispatchEventImpl(FrameImpl.java:291)
+	at com.microsoft.playwright.impl.FrameImpl.lambda$dispatchEvent$11(FrameImpl.java:280)
+	at com.microsoft.playwright.impl.LoggingSupport.lambda$withLogging$0(LoggingSupport.java:36)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:35)
+	at com.microsoft.playwright.impl.FrameImpl.dispatchEvent(FrameImpl.java:280)
+	at com.microsoft.playwright.impl.LocatorImpl.dispatchEvent(LocatorImpl.java:196)
+	at com.microsoft.playwright.Locator.dispatchEvent(Locator.java:2645)
+	at com.microsoft.playwright.Locator.dispatchEvent(Locator.java:2693)
+	at dsmon.tools.Screens.normal(Screens.java:36)
+	at dsmon.tools.Screens.main(Screens.java:117)
+	at dsmon.tools.Main.main(Main.java:25)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (/tmp/playwright-java-8798514003478778172/package/lib/server/progress.js:75:26)
+    at Frame._callOnElementOnceMatches (/tmp/playwright-java-8798514003478778172/package/lib/server/frames.js:1479:23)
+    at Frame.dispatchEvent (/tmp/playwright-java-8798514003478778172/package/lib/server/frames.js:708:16)
+    at FrameDispatcher.dispatchEvent (/tmp/playwright-java-8798514003478778172/package/lib/server/dispatchers/frameDispatcher.js:110:24)
+    at FrameDispatcher._handleCommand (/tmp/playwright-java-8798514003478778172/package/lib/server/dispatchers/dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (/tmp/playwright-java-8798514003478778172/package/lib/server/dispatchers/dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator("#topo g[transform]").filter(new Locator.FilterOptions().setHas(locator("text").filter(new Locator.FilterOptions().setHasText(Pattern.compile("^\\Qorders\\E$"))))).first()
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 15 more

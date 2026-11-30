@@ -1,0 +1,195 @@
+orders cleared 12:56:38
+
+=== E1_cpu #1: CPU overload on catalogue (2 busy-loop workers in its cgroup, limit 1 core)
+  injected (51f6e1e31f852f2494bdce30516b22107b31aa1cab0f78e97285b84852dd)
+  detected after 8.88s: catalogue CPU 100% of limit
+  shot E1_cpu_fault_overview
+  shot E1_cpu_fault_map
+  fault removed
+  recovery detected 7.87s after fault removal
+  shot E1_cpu_recovered_overview
+  symptoms=0 unexpected=0 aftershock=0 -> /work/results/experiments/E1_cpu_1.json
+
+=== E1_cpu #2: CPU overload on catalogue (2 busy-loop workers in its cgroup, limit 1 core)
+  injected (7c1fe8144abfb30db1c261107e9e196f4cabe168929f6eb933e236532241)
+  detected after 7.91s: catalogue CPU 100% of limit
+  fault removed
+  recovery detected 6.92s after fault removal
+  symptoms=0 unexpected=0 aftershock=0 -> /work/results/experiments/E1_cpu_2.json
+
+=== E1_cpu #3: CPU overload on catalogue (2 busy-loop workers in its cgroup, limit 1 core)
+  injected (ad7c5ef70a62e2c37e44622009eea3d44e8f8978aafafd9d4a0366ba2444)
+  detected after 8.57s: catalogue CPU 100% of limit
+  fault removed
+  recovery detected 9.58s after fault removal
+  symptoms=0 unexpected=0 aftershock=0 -> /work/results/experiments/E1_cpu_3.json
+
+=== E1_cpu #4: CPU overload on catalogue (2 busy-loop workers in its cgroup, limit 1 core)
+  injected (c6b99194c303accdc349ff834f2ea4584717e3a2f47ba28e80929ef38721)
+  detected after 8.22s: catalogue CPU 98% of limit
+  fault removed
+  recovery detected 8.22s after fault removal
+  symptoms=0 unexpected=0 aftershock=0 -> /work/results/experiments/E1_cpu_4.json
+
+=== E1_cpu #5: CPU overload on catalogue (2 busy-loop workers in its cgroup, limit 1 core)
+  injected (db7ba36a37f662f3432adfed717e9bda1183af42446b576a82d961845da6)
+  detected after 9.36s: catalogue CPU 100% of limit
+  fault removed
+  recovery detected 7.36s after fault removal
+  symptoms=0 unexpected=0 aftershock=0 -> /work/results/experiments/E1_cpu_5.json
+
+=== E2a_stop #1: payment container stopped (docker stop)
+  injected (a9be8a5dbd7f)
+  detected after 2.28s: payment is down: container exited (code 0)
+  shot E2a_stop_fault_overview
+  shot E2a_stop_fault_map
+  fault removed
+  recovery detected 5.27s after fault removal
+  shot E2a_stop_recovered_overview
+  symptoms=2 unexpected=0 aftershock=0 -> /work/results/experiments/E2a_stop_1.json
+
+=== E2a_stop #2: payment container stopped (docker stop)
+  injected (a9be8a5dbd7f)
+  detected after 0.87s: payment is down: container exited (code 0)
+  fault removed
+  recovery detected 5.87s after fault removal
+  symptoms=3 unexpected=0 aftershock=0 -> /work/results/experiments/E2a_stop_2.json
+
+=== E2a_stop #3: payment container stopped (docker stop)
+  injected (a9be8a5dbd7f)
+  detected after 1.52s: payment is down: container exited (code 0)
+  fault removed
+  recovery detected 5.54s after fault removal
+  symptoms=3 unexpected=0 aftershock=0 -> /work/results/experiments/E2a_stop_3.json
+
+=== E2a_stop #4: payment container stopped (docker stop)
+  injected (a9be8a5dbd7f)
+  detected after 1.24s: payment is down: container exited (code 0)
+  fault removed
+  recovery detected 6.22s after fault removal
+  symptoms=2 unexpected=0 aftershock=0 -> /work/results/experiments/E2a_stop_4.json
+
+=== E2b_hang #1: payment process frozen with SIGSTOP (port open, no reply; runtime still 'running')
+  injected (stopped 1 procs)
+  detected after 7.52s: payment not responding to probes from 2/3 nodes
+  shot E2b_hang_fault_overview
+  shot E2b_hang_fault_map
+  fault removed
+  recovery detected 7.51s after fault removal
+  shot E2b_hang_recovered_overview
+  symptoms=2 unexpected=1 aftershock=0 -> /work/results/experiments/E2b_hang_1.json
+
+=== E2b_hang #2: payment process frozen with SIGSTOP (port open, no reply; runtime still 'running')
+  injected (stopped 1 procs)
+  detected after 8.61s: payment not responding to probes from 3/3 nodes
+  fault removed
+  recovery detected 6.69s after fault removal
+  symptoms=8 unexpected=0 aftershock=0 -> /work/results/experiments/E2b_hang_2.json
+
+=== E2b_hang #3: payment process frozen with SIGSTOP (port open, no reply; runtime still 'running')
+  injected (stopped 1 procs)
+  detected after 7.14s: payment not responding to probes from 2/3 nodes
+  fault removed
+  recovery detected 8.13s after fault removal
+  symptoms=2 unexpected=0 aftershock=0 -> /work/results/experiments/E2b_hang_3.json
+
+=== E2b_hang #4: payment process frozen with SIGSTOP (port open, no reply; runtime still 'running')
+  injected (stopped 1 procs)
+  detected after 7.45s: payment not responding to probes from 3/3 nodes
+  fault removed
+  recovery detected 8.44s after fault removal
+  symptoms=2 unexpected=0 aftershock=0 -> /work/results/experiments/E2b_hang_4.json
+orders cleared 13:10:15
+
+=== E3_delay #1: tc netem delay 300 ms on catalogue egress
+  injected ()
+  detected after 8.35s: catalogue latency 903 ms (threshold 250 ms)
+  shot E3_delay_fault_overview
+  shot E3_delay_fault_map
+  fault removed
+  recovery detected 22.32s after fault removal
+  shot E3_delay_recovered_overview
+  symptoms=5 unexpected=0 aftershock=0 -> /work/results/experiments/E3_delay_1.json
+
+=== E3_delay #2: tc netem delay 300 ms on catalogue egress
+  injected ()
+  detected after 8.95s: catalogue latency 902 ms (threshold 250 ms)
+  fault removed
+  recovery detected 21.92s after fault removal
+  symptoms=8 unexpected=0 aftershock=1 -> /work/results/experiments/E3_delay_2.json
+
+=== E3_delay #3: tc netem delay 300 ms on catalogue egress
+  injected ()
+  detected after 9.66s: catalogue latency 905 ms (threshold 250 ms)
+  fault removed
+  recovery detected 22.64s after fault removal
+  symptoms=5 unexpected=0 aftershock=0 -> /work/results/experiments/E3_delay_3.json
+
+=== E3_delay #4: tc netem delay 300 ms on catalogue egress
+  injected ()
+  detected after 8.39s: catalogue latency 903 ms (threshold 250 ms)
+  fault removed
+  recovery detected 23.40s after fault removal
+  symptoms=5 unexpected=0 aftershock=0 -> /work/results/experiments/E3_delay_4.json
+
+=== E3_delay #5: tc netem delay 300 ms on catalogue egress
+  injected ()
+  detected after 9.60s: catalogue latency 905 ms (threshold 250 ms)
+  fault removed
+  recovery detected 22.60s after fault removal
+  symptoms=5 unexpected=0 aftershock=0 -> /work/results/experiments/E3_delay_5.json
+
+=== E4_block #1: iptables DROP orders -> shipping (inside shipping netns)
+  injected (blocked)
+  detected after 10.45s: communication failure orders -> shipping
+  shot E4_block_fault_overview
+  shot E4_block_fault_map
+  fault removed
+  recovery detected 13.43s after fault removal
+  shot E4_block_recovered_overview
+  symptoms=1 unexpected=0 aftershock=1 -> /work/results/experiments/E4_block_1.json
+
+=== E4_block #2: iptables DROP orders -> shipping (inside shipping netns)
+  injected (blocked)
+  detected after 11.92s: communication failure orders -> shipping
+  fault removed
+  recovery detected 14.91s after fault removal
+  symptoms=3 unexpected=0 aftershock=1 -> /work/results/experiments/E4_block_2.json
+
+=== E4_block #3: iptables DROP orders -> shipping (inside shipping netns)
+  injected (blocked)
+  detected after 6.69s: communication failure orders -> shipping
+  fault removed
+  recovery detected 8.70s after fault removal
+  symptoms=2 unexpected=0 aftershock=0 -> /work/results/experiments/E4_block_3.json
+
+=== E4_block #4: iptables DROP orders -> shipping (inside shipping netns)
+  injected (blocked)
+  detected after 9.22s: communication failure orders -> shipping
+  fault removed
+  recovery detected 12.28s after fault removal
+  symptoms=2 unexpected=0 aftershock=0 -> /work/results/experiments/E4_block_4.json
+
+=== E5c_agent_stop #1: only the node-3 agent stops (workload healthy) - must NOT be reported as service outage
+  injected (dsmon-agent-3-1)
+  detected after 4.55s: node-3 suspected: heartbeat lost
+  shot E5c_agent_stop_fault_overview
+  shot E5c_agent_stop_fault_map
+  fault removed
+  recovery detected 6.54s after fault removal
+  shot E5c_agent_stop_recovered_overview
+  symptoms=0 unexpected=0 aftershock=0 -> /work/results/experiments/E5c_agent_stop_1.json
+
+=== E5c_agent_stop #2: only the node-3 agent stops (workload healthy) - must NOT be reported as service outage
+  injected (dsmon-agent-3-1)
+  detected after 3.02s: node-3 suspected: heartbeat lost
+  fault removed
+  recovery detected 5.03s after fault removal
+  symptoms=0 unexpected=0 aftershock=0 -> /work/results/experiments/E5c_agent_stop_2.json
+
+=== E5c_agent_stop #3: only the node-3 agent stops (workload healthy) - must NOT be reported as service outage
+  injected (dsmon-agent-3-1)
+  detected after 4.12s: node-3 suspected: heartbeat lost
+  fault removed
+  recovery detected 6.10s after fault removal
+  symptoms=0 unexpected=0 aftershock=0 -> /work/results/experiments/E5c_agent_stop_3.json

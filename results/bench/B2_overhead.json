@@ -1,0 +1,277 @@
+[ {
+  "containers_on_node" : 7,
+  "extra" : 0,
+  "agent_cpu_cores_mean" : 0.014586666666666666,
+  "agent_cpu_p95" : 0.0187,
+  "agent_mem_mb" : 80.293359375,
+  "cycle_ms_med" : 2.21,
+  "report_ms_med" : 1.97,
+  "sniffers" : 6,
+  "probe_targets" : 14,
+  "stats" : {
+    "uptime_s" : 9588.2,
+    "reports_last_60s" : 90,
+    "events_last_60s" : 3339,
+    "ingest_ms_p50" : 0.11432170867919922,
+    "ingest_ms_p99" : 0.5567431449890133,
+    "ingest_ms_max" : 1.0373592376708984,
+    "eval_ms" : 1.67,
+    "http_hot" : 29353,
+    "tcp_hot" : 10284,
+    "series" : 230,
+    "db_bytes" : 82825216,
+    "clock_skew_s" : {
+      "agent-3" : 0.0010571479797363281,
+      "agent-1" : 9.331703186035156E-4,
+      "agent-2" : 0.0030045509338378906
+    },
+    "agents" : {
+      "agent-3" : {
+        "node" : "node-3",
+        "hb_age_s" : 0.76,
+        "stats" : {
+          "reports_ok" : 235,
+          "reports_fail" : 0,
+          "last_report_ms" : 1.94,
+          "last_cycle_ms" : 2.88,
+          "dropped_events" : 0,
+          "sniffers" : 4,
+          "targets" : 14
+        }
+      },
+      "agent-1" : {
+        "node" : "node-1",
+        "hb_age_s" : 0.07,
+        "stats" : {
+          "reports_ok" : 2752,
+          "reports_fail" : 2,
+          "last_report_ms" : 1.79,
+          "last_cycle_ms" : 2.66,
+          "dropped_events" : 0,
+          "sniffers" : 6,
+          "targets" : 14
+        }
+      },
+      "agent-2" : {
+        "node" : "node-2",
+        "hb_age_s" : 0.72,
+        "stats" : {
+          "reports_ok" : 2752,
+          "reports_fail" : 2,
+          "last_report_ms" : 1.61,
+          "last_cycle_ms" : 1.43,
+          "dropped_events" : 0,
+          "sniffers" : 4,
+          "targets" : 14
+        }
+      }
+    }
+  }
+}, {
+  "containers_on_node" : 17,
+  "extra" : 10,
+  "agent_cpu_cores_mean" : 0.047343333333333334,
+  "agent_cpu_p95" : 0.0861,
+  "agent_mem_mb" : 98.5296875,
+  "cycle_ms_med" : 11.0,
+  "report_ms_med" : 4.5600000000000005,
+  "sniffers" : 16,
+  "probe_targets" : 24,
+  "stats" : {
+    "uptime_s" : 9687.5,
+    "reports_last_60s" : 91,
+    "events_last_60s" : 3210,
+    "ingest_ms_p50" : 0.179290771484375,
+    "ingest_ms_p99" : 1.1581182479858376,
+    "ingest_ms_max" : 1.5003681182861328,
+    "eval_ms" : 2.08,
+    "http_hot" : 29621,
+    "tcp_hot" : 10293,
+    "series" : 350,
+    "db_bytes" : 85037056,
+    "clock_skew_s" : {
+      "agent-3" : 0.0013256072998046875,
+      "agent-1" : 9.315013885498047E-4,
+      "agent-2" : 0.001026153564453125
+    },
+    "agents" : {
+      "agent-3" : {
+        "node" : "node-3",
+        "hb_age_s" : 0.53,
+        "stats" : {
+          "reports_ok" : 285,
+          "reports_fail" : 0,
+          "last_report_ms" : 2.0,
+          "last_cycle_ms" : 1.64,
+          "dropped_events" : 0,
+          "sniffers" : 4,
+          "targets" : 24
+        }
+      },
+      "agent-1" : {
+        "node" : "node-1",
+        "hb_age_s" : 0.53,
+        "stats" : {
+          "reports_ok" : 2802,
+          "reports_fail" : 2,
+          "last_report_ms" : 2.04,
+          "last_cycle_ms" : 5.05,
+          "dropped_events" : 0,
+          "sniffers" : 16,
+          "targets" : 24
+        }
+      },
+      "agent-2" : {
+        "node" : "node-2",
+        "hb_age_s" : 0.57,
+        "stats" : {
+          "reports_ok" : 2802,
+          "reports_fail" : 2,
+          "last_report_ms" : 1.94,
+          "last_cycle_ms" : 2.32,
+          "dropped_events" : 0,
+          "sniffers" : 4,
+          "targets" : 24
+        }
+      }
+    }
+  }
+}, {
+  "containers_on_node" : 27,
+  "extra" : 20,
+  "agent_cpu_cores_mean" : 0.05148666666666667,
+  "agent_cpu_p95" : 0.0875,
+  "agent_mem_mb" : 117.88463541666667,
+  "cycle_ms_med" : 11.655,
+  "report_ms_med" : 2.995,
+  "sniffers" : 26,
+  "probe_targets" : 34,
+  "stats" : {
+    "uptime_s" : 9792.7,
+    "reports_last_60s" : 91,
+    "events_last_60s" : 3276,
+    "ingest_ms_p50" : 0.2186298370361328,
+    "ingest_ms_p99" : 0.6445646286010707,
+    "ingest_ms_max" : 1.2142658233642578,
+    "eval_ms" : 2.33,
+    "http_hot" : 31778,
+    "tcp_hot" : 10962,
+    "series" : 470,
+    "db_bytes" : 87986176,
+    "clock_skew_s" : {
+      "agent-3" : 8.423328399658203E-4,
+      "agent-1" : 0.0011513233184814453,
+      "agent-2" : 0.0017938613891601562
+    },
+    "agents" : {
+      "agent-3" : {
+        "node" : "node-3",
+        "hb_age_s" : 0.46,
+        "stats" : {
+          "reports_ok" : 337,
+          "reports_fail" : 0,
+          "last_report_ms" : 1.95,
+          "last_cycle_ms" : 3.94,
+          "dropped_events" : 0,
+          "sniffers" : 4,
+          "targets" : 34
+        }
+      },
+      "agent-1" : {
+        "node" : "node-1",
+        "hb_age_s" : 0.48,
+        "stats" : {
+          "reports_ok" : 2854,
+          "reports_fail" : 2,
+          "last_report_ms" : 2.73,
+          "last_cycle_ms" : 12.21,
+          "dropped_events" : 0,
+          "sniffers" : 26,
+          "targets" : 34
+        }
+      },
+      "agent-2" : {
+        "node" : "node-2",
+        "hb_age_s" : 0.47,
+        "stats" : {
+          "reports_ok" : 2855,
+          "reports_fail" : 2,
+          "last_report_ms" : 3.03,
+          "last_cycle_ms" : 5.4,
+          "dropped_events" : 0,
+          "sniffers" : 4,
+          "targets" : 34
+        }
+      }
+    }
+  }
+}, {
+  "containers_on_node" : 47,
+  "extra" : 40,
+  "agent_cpu_cores_mean" : 0.09553333333333333,
+  "agent_cpu_p95" : 0.1492,
+  "agent_mem_mb" : 155.97005208333334,
+  "cycle_ms_med" : 16.5,
+  "report_ms_med" : 3.5,
+  "sniffers" : 46,
+  "probe_targets" : 54,
+  "stats" : {
+    "uptime_s" : 9934.7,
+    "reports_last_60s" : 91,
+    "events_last_60s" : 3234,
+    "ingest_ms_p50" : 0.213623046875,
+    "ingest_ms_p99" : 0.5770921707153319,
+    "ingest_ms_max" : 0.5953311920166016,
+    "eval_ms" : 4.45,
+    "http_hot" : 31384,
+    "tcp_hot" : 10710,
+    "series" : 710,
+    "db_bytes" : 93437952,
+    "clock_skew_s" : {
+      "agent-3" : 9.369850158691406E-4,
+      "agent-1" : 9.329319000244141E-4,
+      "agent-2" : 0.0019130706787109375
+    },
+    "agents" : {
+      "agent-3" : {
+        "node" : "node-3",
+        "hb_age_s" : 0.87,
+        "stats" : {
+          "reports_ok" : 408,
+          "reports_fail" : 0,
+          "last_report_ms" : 1.85,
+          "last_cycle_ms" : 1.64,
+          "dropped_events" : 0,
+          "sniffers" : 4,
+          "targets" : 54
+        }
+      },
+      "agent-1" : {
+        "node" : "node-1",
+        "hb_age_s" : 0.94,
+        "stats" : {
+          "reports_ok" : 2922,
+          "reports_fail" : 2,
+          "last_report_ms" : 2.75,
+          "last_cycle_ms" : 14.59,
+          "dropped_events" : 0,
+          "sniffers" : 46,
+          "targets" : 54
+        }
+      },
+      "agent-2" : {
+        "node" : "node-2",
+        "hb_age_s" : 0.23,
+        "stats" : {
+          "reports_ok" : 2925,
+          "reports_fail" : 2,
+          "last_report_ms" : 2.37,
+          "last_cycle_ms" : 1.67,
+          "dropped_events" : 0,
+          "sniffers" : 4,
+          "targets" : 54
+        }
+      }
+    }
+  }
+} ]

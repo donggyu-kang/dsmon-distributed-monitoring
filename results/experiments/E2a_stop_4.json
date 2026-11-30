@@ -1,0 +1,1832 @@
+{
+  "experiment" : "E2a_stop",
+  "rep" : "4",
+  "title" : "payment container stopped (docker stop)",
+  "clock_offset_s" : -0.0011816024780273438,
+  "t_inject" : 1.7954931126478183E9,
+  "t_recover" : 1.7954931426438184E9,
+  "t_done" : 1.7954931561328185E9,
+  "detected" : true,
+  "t_onset" : 1.7954931138880076E9,
+  "t_detect" : 1.7954931138880076E9,
+  "t_resolved" : 1.7954931488657384E9,
+  "detect_delay_s" : 1.24,
+  "onset_delay_s" : 1.24,
+  "recovery_delay_s" : 6.222,
+  "matched" : {
+    "id" : 140,
+    "key" : "svc:payment|container_state",
+    "entity" : "payment",
+    "entity_type" : "svc",
+    "rule" : "container_state",
+    "severity" : "critical",
+    "status" : "open",
+    "title" : "payment is down: container exited (code 0)",
+    "first_seen" : 1.7954931138880076E9,
+    "opened_ts" : 1.7954929449134011E9,
+    "resolved_ts" : null,
+    "last_ts" : 1.7954931138880076E9,
+    "occurrences" : 88,
+    "flaps" : 3,
+    "evidence" : {
+      "source" : "container runtime (agent on node-3)",
+      "state" : "exited",
+      "exit_code" : 0,
+      "finished_at" : "2026-11-24T04:05:12.789421765Z",
+      "text" : "container exited (code 0)"
+    },
+    "caused_by" : null,
+    "state" : "DOWN",
+    "reopened_ts" : 1.7954931138880076E9
+  },
+  "resolved" : {
+    "id" : 140,
+    "key" : "svc:payment|container_state",
+    "entity" : "payment",
+    "entity_type" : "svc",
+    "rule" : "container_state",
+    "severity" : "critical",
+    "status" : "resolved",
+    "title" : "payment is down: container exited (code 0)",
+    "first_seen" : 1.7954931138880076E9,
+    "opened_ts" : 1.7954929449134011E9,
+    "resolved_ts" : 1.7954931488657384E9,
+    "last_ts" : 1.795493143873068E9,
+    "occurrences" : 118,
+    "flaps" : 3,
+    "evidence" : {
+      "source" : "container runtime (agent on node-3)",
+      "state" : "exited",
+      "exit_code" : 0,
+      "finished_at" : "2026-11-24T04:05:12.789421765Z",
+      "text" : "container exited (code 0)"
+    },
+    "caused_by" : null,
+    "reopened_ts" : 1.7954931138880076E9
+  },
+  "expected" : [ {
+    "id" : 141,
+    "key" : "svc:payment|availability",
+    "entity" : "payment",
+    "entity_type" : "svc",
+    "rule" : "availability",
+    "severity" : "critical",
+    "status" : "resolved",
+    "title" : "payment not responding to probes from 3/3 nodes",
+    "first_seen" : 1.7954931168867915E9,
+    "opened_ts" : 1.7954929479121995E9,
+    "resolved_ts" : 1.7954931508640494E9,
+    "last_ts" : 1.7954931458720243E9,
+    "occurrences" : 115,
+    "flaps" : 3,
+    "evidence" : {
+      "source" : "active probes (quorum)",
+      "failing_vantages" : [ "node-1", "node-2", "node-3" ],
+      "votes" : 3,
+      "errors" : {
+        "connect_timeout" : 6
+      },
+      "text" : "connect_timeoutx6 (no TCP answer - host/network unreachable)"
+    },
+    "caused_by" : null,
+    "reopened_ts" : 1.795493117882678E9
+  }, {
+    "id" : 140,
+    "key" : "svc:payment|container_state",
+    "entity" : "payment",
+    "entity_type" : "svc",
+    "rule" : "container_state",
+    "severity" : "critical",
+    "status" : "resolved",
+    "title" : "payment is down: container exited (code 0)",
+    "first_seen" : 1.7954931138880076E9,
+    "opened_ts" : 1.7954929449134011E9,
+    "resolved_ts" : 1.7954931488657384E9,
+    "last_ts" : 1.795493143873068E9,
+    "occurrences" : 118,
+    "flaps" : 3,
+    "evidence" : {
+      "source" : "container runtime (agent on node-3)",
+      "state" : "exited",
+      "exit_code" : 0,
+      "finished_at" : "2026-11-24T04:05:12.789421765Z",
+      "text" : "container exited (code 0)"
+    },
+    "caused_by" : null,
+    "reopened_ts" : 1.7954931138880076E9
+  } ],
+  "symptoms" : [ {
+    "id" : 143,
+    "key" : "edge:front-end->orders|edge_failure",
+    "entity" : "front-end->orders",
+    "entity_type" : "edge",
+    "rule" : "edge_failure",
+    "severity" : "critical",
+    "status" : "resolved",
+    "title" : "communication failure front-end -> orders",
+    "first_seen" : 1.7954931228798308E9,
+    "opened_ts" : 1.7954929569092784E9,
+    "resolved_ts" : 1.7954931478663955E9,
+    "last_ts" : 1.795493142873671E9,
+    "occurrences" : 35,
+    "flaps" : 3,
+    "evidence" : {
+      "source" : "passive TCP/HTTP observation",
+      "requests" : 4,
+      "failed_requests" : 3,
+      "syn_fail" : 0,
+      "syn_ok" : 0,
+      "errors" : {
+        "timeout" : 3
+      },
+      "text" : "callee orders answers probes (UP) but front-end->orders traffic fails -> communication path / policy fault"
+    },
+    "caused_by" : "edge:orders->payment",
+    "reopened_ts" : 1.7954931238797212E9
+  }, {
+    "id" : 142,
+    "key" : "edge:orders->payment|edge_failure",
+    "entity" : "orders->payment",
+    "entity_type" : "edge",
+    "rule" : "edge_failure",
+    "severity" : "warning",
+    "status" : "resolved",
+    "title" : "communication failure orders -> payment",
+    "first_seen" : 1.7954931218803103E9,
+    "opened_ts" : 1.7954929539104652E9,
+    "resolved_ts" : 1.7954931338755758E9,
+    "last_ts" : 1.7954931288777876E9,
+    "occurrences" : 34,
+    "flaps" : 3,
+    "evidence" : {
+      "source" : "passive TCP/HTTP observation",
+      "requests" : 0,
+      "failed_requests" : 0,
+      "syn_fail" : 4,
+      "syn_ok" : 0,
+      "errors" : {
+        "syn_timeout" : 4
+      },
+      "text" : "callee payment is DOWN - caller impact only"
+    },
+    "caused_by" : "svc:payment",
+    "reopened_ts" : 1.7954931228798308E9
+  } ],
+  "unexpected" : [ ],
+  "before_inject" : [ {
+    "id" : 144,
+    "key" : "svc:orders|error_rate",
+    "entity" : "orders",
+    "entity_type" : "svc",
+    "rule" : "error_rate",
+    "severity" : "critical",
+    "status" : "resolved",
+    "title" : "orders error rate 33% (3/9 requests)",
+    "first_seen" : 1.795493083889124E9,
+    "opened_ts" : 1.7954930088810024E9,
+    "resolved_ts" : 1.7954930968821511E9,
+    "last_ts" : 1.7954930918838198E9,
+    "occurrences" : 11,
+    "flaps" : 2,
+    "evidence" : {
+      "source" : "passive HTTP observation",
+      "errors" : {
+        "http_5xx" : 3
+      },
+      "requests" : 9,
+      "text" : "http_5xxx3 | symptom: depends on payment (learned topology), which is down"
+    },
+    "caused_by" : "edge:orders->payment",
+    "reopened_ts" : 1.7954930858890111E9
+  } ],
+  "aftershock" : [ ],
+  "remediation" : [ ],
+  "screenshots" : { },
+  "series" : {
+    "probe" : [ {
+      "ts" : 1.795493052818285E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.117,
+      "l7_ms" : 0.425,
+      "error" : null
+    }, {
+      "ts" : 1.795493053546841E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.207,
+      "l7_ms" : 2.787,
+      "error" : null
+    }, {
+      "ts" : 1.7954930538584697E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.14,
+      "l7_ms" : 1.124,
+      "error" : null
+    }, {
+      "ts" : 1.7954930548178012E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 4.806,
+      "l7_ms" : 1.29,
+      "error" : null
+    }, {
+      "ts" : 1.795493055546126E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493055857823E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493056817461E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930575410244E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493057853047E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930588126118E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493059540413E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930598528209E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930608126638E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930615395079E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930618521986E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930628126829E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930635394938E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930638513675E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930648126478E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930655401428E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930658507648E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493066812247E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493067540641E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493067850046E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930688149183E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930695394123E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930698499854E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493070811734E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493071539008E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930718489451E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930728115318E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930735386362E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493073848609E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930748114085E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493075537693E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930758481634E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493076811812E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930775380266E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930778475547E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930788140094E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930795374756E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930798467636E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930808115249E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493081537E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493081846302E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930828117323E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930835358562E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930838453488E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.79549308481111E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493085536159E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930858477626E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954930868106334E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.188,
+      "l7_ms" : 2.698,
+      "error" : null
+    }, {
+      "ts" : 1.7954930875335891E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.337,
+      "l7_ms" : 13.35,
+      "error" : null
+    }, {
+      "ts" : 1.795493087841345E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.256,
+      "l7_ms" : 2.224,
+      "error" : null
+    }, {
+      "ts" : 1.7954930888067627E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.119,
+      "l7_ms" : 0.389,
+      "error" : null
+    }, {
+      "ts" : 1.7954930895318627E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.098,
+      "l7_ms" : 1.315,
+      "error" : null
+    }, {
+      "ts" : 1.7954930898416264E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.189,
+      "l7_ms" : 1.781,
+      "error" : null
+    }, {
+      "ts" : 1.7954930908072758E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.115,
+      "l7_ms" : 1.068,
+      "error" : null
+    }, {
+      "ts" : 1.7954930915322645E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.294,
+      "l7_ms" : 3.127,
+      "error" : null
+    }, {
+      "ts" : 1.7954930918499498E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.112,
+      "l7_ms" : 0.383,
+      "error" : null
+    }, {
+      "ts" : 1.795493092806628E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.091,
+      "l7_ms" : 0.688,
+      "error" : null
+    }, {
+      "ts" : 1.7954930935314314E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.177,
+      "l7_ms" : 1.894,
+      "error" : null
+    }, {
+      "ts" : 1.7954930938484237E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.281,
+      "l7_ms" : 1.581,
+      "error" : null
+    }, {
+      "ts" : 1.7954930948062751E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.136,
+      "l7_ms" : 0.697,
+      "error" : null
+    }, {
+      "ts" : 1.795493095531267E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.098,
+      "l7_ms" : 0.871,
+      "error" : null
+    }, {
+      "ts" : 1.7954930958472157E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.104,
+      "l7_ms" : 0.847,
+      "error" : null
+    }, {
+      "ts" : 1.7954930968066094E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.087,
+      "l7_ms" : 0.574,
+      "error" : null
+    }, {
+      "ts" : 1.7954930975315297E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.208,
+      "l7_ms" : 1.859,
+      "error" : null
+    }, {
+      "ts" : 1.795493097846643E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.1,
+      "l7_ms" : 0.62,
+      "error" : null
+    }, {
+      "ts" : 1.795493098806089E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.096,
+      "l7_ms" : 0.556,
+      "error" : null
+    }, {
+      "ts" : 1.7954930995307999E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.147,
+      "l7_ms" : 0.415,
+      "error" : null
+    }, {
+      "ts" : 1.7954930998458078E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.165,
+      "l7_ms" : 1.019,
+      "error" : null
+    }, {
+      "ts" : 1.7954931008055067E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.11,
+      "l7_ms" : 1.108,
+      "error" : null
+    }, {
+      "ts" : 1.795493101531032E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.132,
+      "l7_ms" : 1.686,
+      "error" : null
+    }, {
+      "ts" : 1.795493101846025E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.097,
+      "l7_ms" : 1.319,
+      "error" : null
+    }, {
+      "ts" : 1.7954931028053377E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.115,
+      "l7_ms" : 0.577,
+      "error" : null
+    }, {
+      "ts" : 1.7954931035310402E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.213,
+      "l7_ms" : 2.699,
+      "error" : null
+    }, {
+      "ts" : 1.7954931038467686E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.126,
+      "l7_ms" : 1.446,
+      "error" : null
+    }, {
+      "ts" : 1.795493104804839E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.09,
+      "l7_ms" : 0.547,
+      "error" : null
+    }, {
+      "ts" : 1.795493105530182E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.165,
+      "l7_ms" : 1.27,
+      "error" : null
+    }, {
+      "ts" : 1.7954931058459032E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 13.495,
+      "l7_ms" : 0.452,
+      "error" : null
+    }, {
+      "ts" : 1.795493106813991E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.176,
+      "l7_ms" : 0.433,
+      "error" : null
+    }, {
+      "ts" : 1.7954931075293858E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.127,
+      "l7_ms" : 0.843,
+      "error" : null
+    }, {
+      "ts" : 1.7954931078451157E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.111,
+      "l7_ms" : 1.282,
+      "error" : null
+    }, {
+      "ts" : 1.7954931088038213E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.106,
+      "l7_ms" : 0.638,
+      "error" : null
+    }, {
+      "ts" : 1.7954931095288067E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.157,
+      "l7_ms" : 0.635,
+      "error" : null
+    }, {
+      "ts" : 1.795493109852132E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.104,
+      "l7_ms" : 0.645,
+      "error" : null
+    }, {
+      "ts" : 1.7954931108032715E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.156,
+      "l7_ms" : 0.408,
+      "error" : null
+    }, {
+      "ts" : 1.795493111528711E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.119,
+      "l7_ms" : 0.813,
+      "error" : null
+    }, {
+      "ts" : 1.795493111850302E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.178,
+      "l7_ms" : 0.617,
+      "error" : null
+    }, {
+      "ts" : 1.7954931128044662E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "refused"
+    }, {
+      "ts" : 1.7954931135281568E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493113850452E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493114802262E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931155273685E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493115850142E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931168022223E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493117524081E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931178462024E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931188028793E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931195241945E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931198458076E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931207991335E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931215232506E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931218454177E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931227977574E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931235232008E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931238445158E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493124797847E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493125522192E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931258446884E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931267978601E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931275224645E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493127851505E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931287975214E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931295219355E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931298507512E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493130797534E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931315216517E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931318505685E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931327974653E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931335208387E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493133850202E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931347973368E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931355226643E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493135848962E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931367972553E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493137520137E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931378482604E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931387963805E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.79549313951963E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931398479393E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.795493140796258E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931415195353E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931418483984E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931427965326E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 0,
+      "tcp_ms" : null,
+      "l7_ms" : null,
+      "error" : "connect_timeout"
+    }, {
+      "ts" : 1.7954931435179904E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.398,
+      "l7_ms" : 1.513,
+      "error" : null
+    }, {
+      "ts" : 1.7954931438464804E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.308,
+      "l7_ms" : 0.427,
+      "error" : null
+    }, {
+      "ts" : 1.7954931447953057E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.196,
+      "l7_ms" : 0.647,
+      "error" : null
+    }, {
+      "ts" : 1.7954931455175414E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.196,
+      "l7_ms" : 1.449,
+      "error" : null
+    }, {
+      "ts" : 1.7954931458456256E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.196,
+      "l7_ms" : 0.755,
+      "error" : null
+    }, {
+      "ts" : 1.795493146795362E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.114,
+      "l7_ms" : 0.602,
+      "error" : null
+    }, {
+      "ts" : 1.7954931475136917E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.159,
+      "l7_ms" : 0.68,
+      "error" : null
+    }, {
+      "ts" : 1.7954931478412085E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.115,
+      "l7_ms" : 0.873,
+      "error" : null
+    }, {
+      "ts" : 1.795493148790984E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.113,
+      "l7_ms" : 0.428,
+      "error" : null
+    }, {
+      "ts" : 1.79549314951417E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.206,
+      "l7_ms" : 2.764,
+      "error" : null
+    }, {
+      "ts" : 1.7954931498410947E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.114,
+      "l7_ms" : 0.988,
+      "error" : null
+    }, {
+      "ts" : 1.7954931507905488E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.094,
+      "l7_ms" : 0.618,
+      "error" : null
+    }, {
+      "ts" : 1.7954931515136502E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.183,
+      "l7_ms" : 2.255,
+      "error" : null
+    }, {
+      "ts" : 1.7954931518409138E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.128,
+      "l7_ms" : 0.901,
+      "error" : null
+    }, {
+      "ts" : 1.795493152790159E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.19,
+      "l7_ms" : 0.411,
+      "error" : null
+    }, {
+      "ts" : 1.7954931535128949E9,
+      "src_node" : "node-2",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.116,
+      "l7_ms" : 0.514,
+      "error" : null
+    }, {
+      "ts" : 1.7954931538396008E9,
+      "src_node" : "node-3",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.124,
+      "l7_ms" : 0.605,
+      "error" : null
+    }, {
+      "ts" : 1.7954931547893007E9,
+      "src_node" : "node-1",
+      "service" : "payment",
+      "ok" : 1,
+      "tcp_ms" : 0.109,
+      "l7_ms" : 1.073,
+      "error" : null
+    } ],
+    "err_rate" : [ {
+      "ts" : 1.7954930528734126E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954930538731742E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954930548726277E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954930558721611E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954930568723E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954930578675365E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.795493058867048E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.795493059866557E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954930608662405E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.795493061865547E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.795493062865192E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954930908842967E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954930918838198E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954930928834474E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.795493093883024E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954930948834014E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954930958827672E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954930968821511E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954930978822417E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954930988818426E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954930998815782E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954931008809004E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954931018809762E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.79549310288017E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954931038799365E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954931048797948E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.795493105892529E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954931068925936E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.795493107891896E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.795493108891078E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.795493109890329E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954931108898513E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954931118893733E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954931128885283E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954931138880076E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954931148881626E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954931158873186E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954931168867915E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.795493117882678E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954931188818839E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954931198812823E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954931488657384E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.795493149864917E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954931508640494E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954931518636968E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.795493152863791E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954931538632736E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954931548624496E9,
+      "entity" : "svc:payment",
+      "metric" : "err_rate",
+      "value" : 0.0
+    } ],
+    "events" : [ {
+      "ts" : 1.7954930568723E9,
+      "entity" : "payment",
+      "from_state" : "RECOVERED",
+      "to_state" : "DOWN",
+      "reason" : "re-opened (flap #2): payment is down: container exited (code 0)"
+    }, {
+      "ts" : 1.7954930568723E9,
+      "entity" : "svc:payment",
+      "from_state" : "UP",
+      "to_state" : "DOWN",
+      "reason" : "payment is down: container exited (code 0)"
+    }, {
+      "ts" : 1.795493059866557E9,
+      "entity" : "payment",
+      "from_state" : "RECOVERED",
+      "to_state" : "SUSPECTED",
+      "reason" : "re-opened (flap #2): payment unreachable only from node-2 (partial)"
+    }, {
+      "ts" : 1.7954930608662405E9,
+      "entity" : "payment",
+      "from_state" : "warning",
+      "to_state" : "critical",
+      "reason" : "escalated: payment not responding to probes from 2/3 nodes"
+    }, {
+      "ts" : 1.7954930638647382E9,
+      "entity" : "orders->payment",
+      "from_state" : "RECOVERED",
+      "to_state" : "DOWN",
+      "reason" : "re-opened (flap #2): communication failure orders -> payment"
+    }, {
+      "ts" : 1.795493066863691E9,
+      "entity" : "front-end->orders",
+      "from_state" : "RECOVERED",
+      "to_state" : "DOWN",
+      "reason" : "re-opened (flap #2): communication failure front-end -> orders"
+    }, {
+      "ts" : 1.7954930758924198E9,
+      "entity" : "edge:orders->payment",
+      "from_state" : "DOWN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 122.0s: communication failure orders -> payment"
+    }, {
+      "ts" : 1.795493078891501E9,
+      "entity" : "edge:front-end->orders",
+      "from_state" : "DOWN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 122.0s: communication failure front-end -> orders"
+    }, {
+      "ts" : 1.7954930858890111E9,
+      "entity" : "orders",
+      "from_state" : "RECOVERED",
+      "to_state" : "WARN",
+      "reason" : "re-opened (flap #2): orders error rate 80% (4/5 requests)"
+    }, {
+      "ts" : 1.7954930858890111E9,
+      "entity" : "svc:orders",
+      "from_state" : "UP",
+      "to_state" : "WARN",
+      "reason" : "orders error rate 80% (4/5 requests)"
+    }, {
+      "ts" : 1.7954930908842967E9,
+      "entity" : "svc:payment",
+      "from_state" : "DOWN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 146.0s: payment is down: container exited (code 0)"
+    }, {
+      "ts" : 1.7954930948834014E9,
+      "entity" : "svc:payment",
+      "from_state" : "DOWN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 147.0s: payment not responding to probes from 2/3 nodes"
+    }, {
+      "ts" : 1.7954930948834014E9,
+      "entity" : "svc:payment",
+      "from_state" : "DOWN",
+      "to_state" : "UP",
+      "reason" : ""
+    }, {
+      "ts" : 1.7954930968821511E9,
+      "entity" : "svc:orders",
+      "from_state" : "WARN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 88.0s: orders error rate 33% (3/9 requests)"
+    }, {
+      "ts" : 1.7954930968821511E9,
+      "entity" : "svc:orders",
+      "from_state" : "WARN",
+      "to_state" : "UP",
+      "reason" : ""
+    }, {
+      "ts" : 1.7954931138880076E9,
+      "entity" : "payment",
+      "from_state" : "RECOVERED",
+      "to_state" : "DOWN",
+      "reason" : "re-opened (flap #3): payment is down: container exited (code 0)"
+    }, {
+      "ts" : 1.7954931138880076E9,
+      "entity" : "svc:payment",
+      "from_state" : "UP",
+      "to_state" : "DOWN",
+      "reason" : "payment is down: container exited (code 0)"
+    }, {
+      "ts" : 1.795493117882678E9,
+      "entity" : "payment",
+      "from_state" : "RECOVERED",
+      "to_state" : "DOWN",
+      "reason" : "re-opened (flap #3): payment not responding to probes from 2/3 nodes"
+    }, {
+      "ts" : 1.7954931228798308E9,
+      "entity" : "orders->payment",
+      "from_state" : "RECOVERED",
+      "to_state" : "DOWN",
+      "reason" : "re-opened (flap #3): communication failure orders -> payment"
+    }, {
+      "ts" : 1.7954931238797212E9,
+      "entity" : "front-end->orders",
+      "from_state" : "RECOVERED",
+      "to_state" : "DOWN",
+      "reason" : "re-opened (flap #3): communication failure front-end -> orders"
+    }, {
+      "ts" : 1.7954931338755758E9,
+      "entity" : "edge:orders->payment",
+      "from_state" : "DOWN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 180.0s: communication failure orders -> payment"
+    }, {
+      "ts" : 1.7954931478663955E9,
+      "entity" : "edge:front-end->orders",
+      "from_state" : "DOWN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 191.0s: communication failure front-end -> orders"
+    }, {
+      "ts" : 1.7954931488657384E9,
+      "entity" : "svc:payment",
+      "from_state" : "DOWN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 204.0s: payment is down: container exited (code 0)"
+    }, {
+      "ts" : 1.7954931508640494E9,
+      "entity" : "svc:payment",
+      "from_state" : "DOWN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 203.0s: payment not responding to probes from 3/3 nodes"
+    }, {
+      "ts" : 1.7954931508640494E9,
+      "entity" : "svc:payment",
+      "from_state" : "DOWN",
+      "to_state" : "UP",
+      "reason" : ""
+    } ]
+  }
+}

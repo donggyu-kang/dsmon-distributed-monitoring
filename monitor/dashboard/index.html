@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSMon</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">DSMon <span>Container monitoring</span></div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" role="tab" data-view="overview">Overview</button>
+      <button class="tab" role="tab" data-view="map">Service Map</button>
+    </nav>
+    <div class="meta" id="sub">Connecting…</div>
+  </div>
+</header>
+
+<main id="overview" class="view active">
+  <div class="col col-left">
+  <section id="banner" class="banner" aria-live="polite"></section>
+
+  <section class="block">
+    <h2>Needs attention <span class="count" id="active-n"></span></h2>
+    <div id="active" class="attn"></div>
+  </section>
+
+  <section class="block">
+    <h2>Nodes</h2>
+    <div class="nodes" id="nodes"></div>
+  </section>
+
+  <section class="block">
+    <div class="h-row">
+      <h2>Services <span class="count" id="svc-n"></span></h2>
+      <button class="link" id="toggle-healthy" type="button"></button>
+    </div>
+    <div class="panel tbl-wrap">
+      <table class="tbl" id="svc-table">
+        <thead><tr>
+          <th>Service</th><th>Status</th><th>Node</th><th class="num">CPU</th><th class="num">Memory</th>
+          <th class="num" title="Time within which 95% of requests complete">Slowest 5% of requests</th><th class="num">Requests / s</th>
+        </tr></thead>
+        <tbody id="services"></tbody>
+      </table>
+    </div>
+  </section>
+  </div>
+
+  <div class="col col-right">
+
+  <section class="block" id="trends">
+    <div class="h-row">
+      <h2>Trends <span class="count">last 15 minutes</span></h2>
+      <label class="inline">Show <select id="chart-svc"><option value="">All services</option></select></label>
+    </div>
+    <div class="charts">
+      <div class="panel chart-card"><h3>CPU usage <span>% of the container's limit</span></h3><canvas id="chart-cpu"></canvas></div>
+      <div class="panel chart-card"><h3>Response time <span>slowest 5% of requests</span></h3><canvas id="chart-lat"></canvas></div>
+      <div class="panel chart-card"><h3>Health-check time <span>median across nodes</span></h3><canvas id="chart-probe"></canvas></div>
+      <div class="panel chart-card"><h3>Memory usage <span>% of the container's limit</span></h3><canvas id="chart-mem"></canvas></div>
+    </div>
+    <p class="note">Red shading marks periods with a critical incident.</p>
+  </section>
+
+  <section class="block">
+    <details class="panel recent" id="recent-box" open>
+      <summary>Recent incidents and recoveries <span class="count" id="recent-n"></span></summary>
+      <div id="recent" class="recent-list"></div>
+    </details>
+  </section>
+  </div>
+</main>
+
+<main id="map" class="view">
+  <div class="panel map-main">
+    <div class="map-toolbar">
+      <input id="map-search" type="search" placeholder="Find a service…" autocomplete="off" aria-label="Find a service">
+      <label class="inline">Time window
+        <select id="map-window">
+          <option value="1">Last minute</option><option value="5" selected>Last 5 minutes</option><option value="15">Last 15 minutes</option>
+        </select>
+      </label>
+      <label class="inline"><input type="checkbox" id="map-idle" checked> Show idle connections</label>
+    </div>
+    <div class="legend">
+      <span><i class="ln ok"></i>Normal web traffic</span>
+      <span><i class="ln slow"></i>Slow (slowest 5% over 250 ms)</span>
+      <span><i class="ln failed"></i>Failing or timing out</span>
+      <span><i class="ln errs"></i>Server errors (5xx)</span>
+      <span><i class="ln tcp"></i>Connection only (database / queue)</span>
+      <span><i class="ln idle"></i>No traffic for 30 s+</span>
+    </div>
+    <svg id="topo" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <aside class="map-side">
+    <div class="panel"><h3>Selection</h3>
+      <div id="detail" class="detail">Select a service or a connection to see its details. Selecting a service highlights everything it calls and everything that calls it.</div></div>
+    <div class="panel grow"><h3>Discovery log <span>found automatically from live traffic</span></h3>
+      <div id="disco" class="disco"></div></div>
+  </aside>
+</main>
+
+<div id="scrim" class="scrim" hidden></div>
+<aside id="drawer" class="drawer" aria-hidden="true" aria-label="Service details"></aside>
+
+<script src="chart.js"></script>
+<script src="topo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

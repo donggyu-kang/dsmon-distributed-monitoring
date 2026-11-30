@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>DSMon architecture</title>
+<style>
+  body { margin: 0; background: #fff; }
+  svg text { font-family: "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif; fill: #222; }
+</style></head>
+<body>
+<svg id="arch" width="1400" height="560" viewBox="0 0 1400 560" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+    <style>
+      .box  { fill: #fff; stroke: #555; stroke-width: 1.4; }
+      .hub  { fill: #f3f3f3; stroke: #333; stroke-width: 1.6; }
+      .svc  { fill: #fff; stroke: #999; stroke-width: 1; }
+      .opt  { fill: #fff; stroke: #888; stroke-width: 1.2; stroke-dasharray: 6 4; }
+      .line { stroke: #444; stroke-width: 1.5; fill: none; }
+      .dash { stroke: #777; stroke-width: 1.3; fill: none; stroke-dasharray: 5 4; }
+      .h  { font-size: 19px; font-weight: 700; }
+      .t  { font-size: 15px; font-weight: 700; }
+      .b  { font-size: 13.5px; }
+      .s  { font-size: 12.5px; fill: #555; }
+    </style>
+  </defs>
+
+  <!-- ===== nodes ===== -->
+  <text x="20" y="30" class="t">노드 (×3)</text>
+  <g>
+    <rect x="20" y="44" width="360" height="250" rx="6" class="box"/>
+    <text x="36" y="70" class="t">node-1 · node-2 · node-3</text>
+    <rect x="36" y="84" width="328" height="58" rx="4" class="svc"/>
+    <text x="50" y="108" class="b">대상 서비스 (Sock Shop 컨테이너)</text>
+    <text x="50" y="129" class="s">원본 이미지 그대로, 코드 수정 없음</text>
+    <rect x="36" y="154" width="328" height="126" rx="4" class="hub"/>
+    <text x="50" y="178" class="t">노드 에이전트</text>
+    <text x="50" y="202" class="b">· 자원 수집 (CPU · 메모리 · 네트워크)</text>
+    <text x="50" y="224" class="b">· 통신 관찰 (패킷 → 요청 지연 · 오류)</text>
+    <text x="50" y="246" class="b">· 능동 점검 (다른 노드 서비스까지, 3곳 교차)</text>
+    <text x="50" y="268" class="b">· 생존 신호 (1초마다)</text>
+  </g>
+
+  <!-- ===== collector ===== -->
+  <path d="M380,170 L470,170" class="line" marker-end="url(#a)"/>
+  <text x="386" y="158" class="s">상태 보고 2초</text>
+  <text x="386" y="192" class="s">생존 신호 1초</text>
+  <rect x="470" y="44" width="260" height="250" rx="6" class="box"/>
+  <text x="486" y="70" class="t">수집 서버</text>
+  <text x="486" y="100" class="b">수신 · 정규화</text>
+  <text x="486" y="120" class="s">IP → 서비스 이름, 중복 제거</text>
+  <text x="486" y="152" class="b">저장</text>
+  <text x="486" y="172" class="s">메모리 15분 (실시간 판정용)</text>
+  <text x="486" y="191" class="s">SQLite 6시간 (이력 조회용)</text>
+  <text x="486" y="223" class="b">조회 API</text>
+  <text x="486" y="243" class="s">현황 · 시계열 · 장애 · 지도</text>
+  <path d="M470,262 C430,262 430,232 384,232" class="dash" marker-end="url(#a)"/>
+  <text x="392" y="275" class="s">점검 대상 목록</text>
+
+  <!-- ===== detection ===== -->
+  <path d="M730,170 L800,170" class="line" marker-end="url(#a)"/>
+  <rect x="800" y="44" width="290" height="250" rx="6" class="hub"/>
+  <text x="816" y="70" class="t">장애 탐지 엔진 (1초 주기)</text>
+  <text x="816" y="100" class="b">1. 규칙 판정</text>
+  <text x="836" y="120" class="s">자원 과부하 · 서비스 중단 · 지연 · 통신 실패</text>
+  <text x="816" y="148" class="b">2. 확정</text>
+  <text x="836" y="168" class="s">N회 연속일 때만 열고 5회 정상이면 닫음</text>
+  <text x="816" y="196" class="b">3. 원인 / 증상 구분</text>
+  <text x="836" y="216" class="s">하위 서비스 장애 → 호출자 오류는 증상</text>
+  <text x="816" y="244" class="b">4. 장애 기록</text>
+  <text x="836" y="264" class="s">발생 · 확정 · 복구 시각, 판정 근거</text>
+
+  <!-- ===== dashboard ===== -->
+  <path d="M1090,170 L1160,170" class="line" marker-end="url(#a)"/>
+  <rect x="1160" y="44" width="220" height="250" rx="6" class="box"/>
+  <text x="1176" y="70" class="t">대시보드</text>
+  <text x="1176" y="100" class="b">한 화면 현황</text>
+  <text x="1176" y="120" class="s">노드 · 서비스 상태</text>
+  <text x="1176" y="139" class="s">핵심 지표 추이 4종</text>
+  <text x="1176" y="158" class="s">현재 · 최근 장애와 근거</text>
+  <text x="1176" y="190" class="b">서비스 지도 (보너스)</text>
+  <text x="1176" y="210" class="s">실제 호출 관계 자동 발견</text>
+  <text x="1176" y="229" class="s">구간별 지연 · 실패 표시</text>
+  <text x="1176" y="270" class="s">2–5초마다 자동 갱신</text>
+
+  <!-- ===== experiment side ===== -->
+  <rect x="20" y="380" width="360" height="110" rx="6" class="opt"/>
+  <text x="36" y="406" class="t">사용자 트래픽 (실험용)</text>
+  <text x="36" y="432" class="b">가상 사용자 4명이 쇼핑 흐름 반복</text>
+  <text x="36" y="454" class="s">사용자가 느낀 지연 · 오류를 따로 기록</text>
+  <path d="M200,380 L200,296" class="dash" marker-end="url(#a)"/>
+
+  <rect x="470" y="380" width="620" height="110" rx="6" class="opt"/>
+  <text x="486" y="406" class="t">장애 주입 · 실험 도구 (실험용)</text>
+  <text x="486" y="432" class="b">CPU 부하 · 서비스 중지/정지 · 지연 · 연결 차단 · 노드 크래시/격리</text>
+  <text x="486" y="454" class="s">대상 컨테이너 밖에서 주입하고, 주입 · 탐지 · 복구 시각을 자동 기록</text>
+  <path d="M470,435 L330,296" class="dash" marker-end="url(#a)"/>
+  <path d="M1090,435 C1250,435 1270,370 1270,296" class="dash" marker-end="url(#a)"/>
+  <text x="1110" y="422" class="s">결과 · 화면 수집</text>
+
+  <text x="20" y="545" class="s">실선: 모니터링 데이터 흐름 · 점선: 실험용 구성 요소와 제어 흐름</text>
+</svg>
+</body></html>

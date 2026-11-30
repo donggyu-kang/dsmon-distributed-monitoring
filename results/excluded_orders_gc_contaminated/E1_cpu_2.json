@@ -1,0 +1,1532 @@
+{
+  "experiment" : "E1_cpu",
+  "rep" : "2",
+  "title" : "CPU overload on catalogue (2 busy-loop workers in its cgroup, limit 1 core)",
+  "clock_offset_s" : -3.027915954589844E-4,
+  "t_inject" : 1.7954853784266973E9,
+  "t_recover" : 1.7954854184216971E9,
+  "t_done" : 1.7954854323876972E9,
+  "detected" : true,
+  "t_onset" : 1.795485385034401E9,
+  "t_detect" : 1.795485386034175E9,
+  "t_resolved" : 1.795485427025743E9,
+  "detect_delay_s" : 7.607,
+  "onset_delay_s" : 6.608,
+  "recovery_delay_s" : 8.604,
+  "matched" : {
+    "id" : 1,
+    "key" : "svc:catalogue|cpu_saturation",
+    "entity" : "catalogue",
+    "entity_type" : "svc",
+    "rule" : "cpu_saturation",
+    "severity" : "warning",
+    "status" : "open",
+    "title" : "catalogue CPU 102% of limit",
+    "first_seen" : 1.795485385034401E9,
+    "opened_ts" : 1.7954853200647008E9,
+    "resolved_ts" : null,
+    "last_ts" : 1.795485386034175E9,
+    "occurrences" : 35,
+    "flaps" : 1,
+    "evidence" : {
+      "source" : "cgroup cpu.stat",
+      "samples" : [ 0.75, 90.77, 99.39, 101.84 ],
+      "threshold_pct" : 85.0,
+      "throttled_pct" : 103.44,
+      "text" : "cpu% of limit last samples ['1', '91', '99', '102'] >= 85%"
+    },
+    "caused_by" : null,
+    "state" : "WARN",
+    "reopened_ts" : 1.795485386034175E9
+  },
+  "resolved" : {
+    "id" : 1,
+    "key" : "svc:catalogue|cpu_saturation",
+    "entity" : "catalogue",
+    "entity_type" : "svc",
+    "rule" : "cpu_saturation",
+    "severity" : "critical",
+    "status" : "resolved",
+    "title" : "catalogue CPU 11% of limit",
+    "first_seen" : 1.795485385034401E9,
+    "opened_ts" : 1.7954853200647008E9,
+    "resolved_ts" : 1.795485427025743E9,
+    "last_ts" : 1.7954854220271115E9,
+    "occurrences" : 71,
+    "flaps" : 1,
+    "evidence" : {
+      "source" : "cgroup cpu.stat",
+      "samples" : [ 98.07, 100.22, 100.63, 10.93 ],
+      "threshold_pct" : 85.0,
+      "throttled_pct" : 10.73,
+      "text" : "cpu% of limit last samples ['98', '100', '101', '11'] >= 85%"
+    },
+    "caused_by" : null,
+    "reopened_ts" : 1.795485386034175E9
+  },
+  "expected" : [ {
+    "id" : 1,
+    "key" : "svc:catalogue|cpu_saturation",
+    "entity" : "catalogue",
+    "entity_type" : "svc",
+    "rule" : "cpu_saturation",
+    "severity" : "critical",
+    "status" : "resolved",
+    "title" : "catalogue CPU 11% of limit",
+    "first_seen" : 1.795485385034401E9,
+    "opened_ts" : 1.7954853200647008E9,
+    "resolved_ts" : 1.795485427025743E9,
+    "last_ts" : 1.7954854220271115E9,
+    "occurrences" : 71,
+    "flaps" : 1,
+    "evidence" : {
+      "source" : "cgroup cpu.stat",
+      "samples" : [ 98.07, 100.22, 100.63, 10.93 ],
+      "threshold_pct" : 85.0,
+      "throttled_pct" : 10.73,
+      "text" : "cpu% of limit last samples ['98', '100', '101', '11'] >= 85%"
+    },
+    "caused_by" : null,
+    "reopened_ts" : 1.795485386034175E9
+  } ],
+  "symptoms" : [ ],
+  "unexpected" : [ ],
+  "before_inject" : [ ],
+  "aftershock" : [ ],
+  "remediation" : [ ],
+  "screenshots" : { },
+  "series" : {
+    "cpu_pct" : [ {
+      "ts" : 1.795485318747005E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 99.85
+    }, {
+      "ts" : 1.7954853207040217E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 101.89
+    }, {
+      "ts" : 1.7954853227878041E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 100.01
+    }, {
+      "ts" : 1.79548532470758E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 99.6
+    }, {
+      "ts" : 1.7954853267020764E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 100.31
+    }, {
+      "ts" : 1.795485328699646E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 100.04
+    }, {
+      "ts" : 1.7954853307541785E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 98.29
+    }, {
+      "ts" : 1.7954853327117164E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 101.18
+    }, {
+      "ts" : 1.7954853347527223E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 98.57
+    }, {
+      "ts" : 1.7954853367294977E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 100.51
+    }, {
+      "ts" : 1.7954853391103928E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 101.04
+    }, {
+      "ts" : 1.7954853407449265E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 97.98
+    }, {
+      "ts" : 1.795485342789618E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 102.01
+    }, {
+      "ts" : 1.7954853448050647E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 99.73
+    }, {
+      "ts" : 1.7954853467687209E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 100.21
+    }, {
+      "ts" : 1.7954853486605148E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 98.9
+    }, {
+      "ts" : 1.7954853507673066E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 101.01
+    }, {
+      "ts" : 1.7954853527225165E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 52.66
+    }, {
+      "ts" : 1.7954853548150308E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 1.0
+    }, {
+      "ts" : 1.7954853567214985E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 1.21
+    }, {
+      "ts" : 1.7954853587378316E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 0.88
+    }, {
+      "ts" : 1.7954853607050197E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 1.02
+    }, {
+      "ts" : 1.79548536272295E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 1.07
+    }, {
+      "ts" : 1.7954853647224536E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 0.53
+    }, {
+      "ts" : 1.7954853667681363E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 1.16
+    }, {
+      "ts" : 1.7954853687473187E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 1.12
+    }, {
+      "ts" : 1.7954853706914616E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 1.77
+    }, {
+      "ts" : 1.7954853727373912E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 1.09
+    }, {
+      "ts" : 1.7954853747068763E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 1.15
+    }, {
+      "ts" : 1.7954853767005255E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 0.9
+    }, {
+      "ts" : 1.7954853788335364E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 0.75
+    }, {
+      "ts" : 1.7954853807128005E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 90.77
+    }, {
+      "ts" : 1.7954853827285023E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 99.39
+    }, {
+      "ts" : 1.795485384759248E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 101.84
+    }, {
+      "ts" : 1.7954853867177653E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 98.31
+    }, {
+      "ts" : 1.7954853887370245E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 100.13
+    }, {
+      "ts" : 1.7954853907181225E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 99.99
+    }, {
+      "ts" : 1.795485392681678E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 101.9
+    }, {
+      "ts" : 1.7954853947323174E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 98.16
+    }, {
+      "ts" : 1.7954853967455711E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 100.31
+    }, {
+      "ts" : 1.7954853986933138E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 101.08
+    }, {
+      "ts" : 1.7954854006776862E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 100.81
+    }, {
+      "ts" : 1.795485402740954E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 98.29
+    }, {
+      "ts" : 1.795485404687339E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 101.13
+    }, {
+      "ts" : 1.7954854067038555E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 99.21
+    }, {
+      "ts" : 1.7954854087259762E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 99.45
+    }, {
+      "ts" : 1.7954854107046409E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 100.64
+    }, {
+      "ts" : 1.7954854126734512E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 101.71
+    }, {
+      "ts" : 1.795485414809808E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 98.07
+    }, {
+      "ts" : 1.7954854167064993E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 100.22
+    }, {
+      "ts" : 1.795485418794076E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 100.63
+    }, {
+      "ts" : 1.7954854206819675E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 10.93
+    }, {
+      "ts" : 1.795485422732589E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 2.87
+    }, {
+      "ts" : 1.7954854247270904E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 1.08
+    }, {
+      "ts" : 1.7954854267130165E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 1.43
+    }, {
+      "ts" : 1.7954854286894038E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 1.16
+    }, {
+      "ts" : 1.7954854306976097E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_pct",
+      "value" : 0.92
+    } ],
+    "throttled" : [ {
+      "ts" : 1.795485318747005E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 112.6
+    }, {
+      "ts" : 1.7954853207040217E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 104.09
+    }, {
+      "ts" : 1.7954853227878041E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 105.12
+    }, {
+      "ts" : 1.79548532470758E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 101.55
+    }, {
+      "ts" : 1.7954853267020764E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 102.64
+    }, {
+      "ts" : 1.795485328699646E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 103.81
+    }, {
+      "ts" : 1.7954853307541785E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 102.38
+    }, {
+      "ts" : 1.7954853327117164E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 100.51
+    }, {
+      "ts" : 1.7954853347527223E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 109.41
+    }, {
+      "ts" : 1.7954853367294977E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 98.11
+    }, {
+      "ts" : 1.7954853391103928E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 102.14
+    }, {
+      "ts" : 1.7954853407449265E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 106.09
+    }, {
+      "ts" : 1.795485342789618E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 98.01
+    }, {
+      "ts" : 1.7954853448050647E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 107.39
+    }, {
+      "ts" : 1.7954853467687209E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 103.65
+    }, {
+      "ts" : 1.7954853486605148E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 109.97
+    }, {
+      "ts" : 1.7954853507673066E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 104.23
+    }, {
+      "ts" : 1.7954853527225165E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 57.53
+    }, {
+      "ts" : 1.7954853548150308E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954853567214985E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954853587378316E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954853607050197E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 0.0
+    }, {
+      "ts" : 1.79548536272295E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954853647224536E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954853667681363E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954853687473187E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954853706914616E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954853727373912E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954853747068763E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954853767005255E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954853788335364E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954853807128005E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 80.6
+    }, {
+      "ts" : 1.7954853827285023E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 114.34
+    }, {
+      "ts" : 1.795485384759248E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 103.44
+    }, {
+      "ts" : 1.7954853867177653E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 107.61
+    }, {
+      "ts" : 1.7954853887370245E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 106.26
+    }, {
+      "ts" : 1.7954853907181225E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 98.11
+    }, {
+      "ts" : 1.795485392681678E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 108.74
+    }, {
+      "ts" : 1.7954853947323174E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 109.23
+    }, {
+      "ts" : 1.7954853967455711E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 102.85
+    }, {
+      "ts" : 1.7954853986933138E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 102.98
+    }, {
+      "ts" : 1.7954854006776862E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 104.88
+    }, {
+      "ts" : 1.795485402740954E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 107.82
+    }, {
+      "ts" : 1.795485404687339E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 102.6
+    }, {
+      "ts" : 1.7954854067038555E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 99.76
+    }, {
+      "ts" : 1.7954854087259762E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 108.61
+    }, {
+      "ts" : 1.7954854107046409E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 97.0
+    }, {
+      "ts" : 1.7954854126734512E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 103.03
+    }, {
+      "ts" : 1.795485414809808E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 103.91
+    }, {
+      "ts" : 1.7954854167064993E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 103.36
+    }, {
+      "ts" : 1.795485418794076E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 104.58
+    }, {
+      "ts" : 1.7954854206819675E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 10.73
+    }, {
+      "ts" : 1.795485422732589E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954854247270904E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954854267130165E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954854286894038E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 0.0
+    }, {
+      "ts" : 1.7954854306976097E9,
+      "entity" : "svc:catalogue",
+      "metric" : "cpu_throttled_pct",
+      "value" : 0.0
+    } ],
+    "p95" : [ {
+      "ts" : 1.7954853190643501E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.78
+    }, {
+      "ts" : 1.7954853200647008E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.83
+    }, {
+      "ts" : 1.795485321064135E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 4.32
+    }, {
+      "ts" : 1.7954853220643005E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 4.37
+    }, {
+      "ts" : 1.7954853230638287E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 4.94
+    }, {
+      "ts" : 1.7954853240631042E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 4.13
+    }, {
+      "ts" : 1.7954853250630226E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 4.34
+    }, {
+      "ts" : 1.7954853260630543E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 4.46
+    }, {
+      "ts" : 1.7954853270627801E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 7.46
+    }, {
+      "ts" : 1.795485328062632E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 13.45
+    }, {
+      "ts" : 1.7954853290619633E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 15.7
+    }, {
+      "ts" : 1.7954853300616353E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 20.68
+    }, {
+      "ts" : 1.7954853310617309E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 21.9
+    }, {
+      "ts" : 1.795485332062276E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 25.59
+    }, {
+      "ts" : 1.795485333062391E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 23.54
+    }, {
+      "ts" : 1.7954853340628686E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 19.01
+    }, {
+      "ts" : 1.79548533506222E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 18.46
+    }, {
+      "ts" : 1.7954853360623248E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 18.68
+    }, {
+      "ts" : 1.7954853370621502E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 18.24
+    }, {
+      "ts" : 1.795485338061943E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 18.57
+    }, {
+      "ts" : 1.7954853390615296E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 5.46
+    }, {
+      "ts" : 1.795485340061589E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 4.84
+    }, {
+      "ts" : 1.7954853410615778E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 5.46
+    }, {
+      "ts" : 1.7954853420609887E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 5.46
+    }, {
+      "ts" : 1.7954853430604749E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 5.46
+    }, {
+      "ts" : 1.7954853440508406E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 5.46
+    }, {
+      "ts" : 1.79548534505092E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 4.6
+    }, {
+      "ts" : 1.7954853460505285E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 4.6
+    }, {
+      "ts" : 1.7954853470500832E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 43.31
+    }, {
+      "ts" : 1.795485348050219E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 43.31
+    }, {
+      "ts" : 1.7954853490502884E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 41.73
+    }, {
+      "ts" : 1.7954853500498962E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 41.73
+    }, {
+      "ts" : 1.7954853510497465E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 52.5
+    }, {
+      "ts" : 1.795485352049101E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 52.51
+    }, {
+      "ts" : 1.7954853530491166E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 52.5
+    }, {
+      "ts" : 1.7954853540487616E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 52.51
+    }, {
+      "ts" : 1.7954853550484364E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 52.5
+    }, {
+      "ts" : 1.7954853560480998E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 52.51
+    }, {
+      "ts" : 1.7954853570478358E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 52.5
+    }, {
+      "ts" : 1.7954853580480456E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 52.5
+    }, {
+      "ts" : 1.7954853590474293E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 51.91
+    }, {
+      "ts" : 1.7954853600469372E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 51.91
+    }, {
+      "ts" : 1.7954853610468087E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 50.76
+    }, {
+      "ts" : 1.7954853620463388E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 50.76
+    }, {
+      "ts" : 1.7954853630455704E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 49.07
+    }, {
+      "ts" : 1.795485364045865E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 45.42
+    }, {
+      "ts" : 1.7954853650460525E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 44.42
+    }, {
+      "ts" : 1.795485366046163E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 44.82
+    }, {
+      "ts" : 1.7954853670462642E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 44.42
+    }, {
+      "ts" : 1.7954853680455809E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 44.69
+    }, {
+      "ts" : 1.7954853690451155E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 30.52
+    }, {
+      "ts" : 1.795485370045395E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 4.01
+    }, {
+      "ts" : 1.7954853710458047E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.65
+    }, {
+      "ts" : 1.7954853720457954E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.61
+    }, {
+      "ts" : 1.79548537304596E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.61
+    }, {
+      "ts" : 1.7954853740383503E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.61
+    }, {
+      "ts" : 1.7954853750385563E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.6
+    }, {
+      "ts" : 1.7954853760378494E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.6
+    }, {
+      "ts" : 1.7954853770377958E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.77
+    }, {
+      "ts" : 1.7954853780370853E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.68
+    }, {
+      "ts" : 1.795485379036386E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.68
+    }, {
+      "ts" : 1.795485380036269E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.7
+    }, {
+      "ts" : 1.795485381035711E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.68
+    }, {
+      "ts" : 1.795485382035573E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.68
+    }, {
+      "ts" : 1.7954853830350065E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 6.97
+    }, {
+      "ts" : 1.7954853840347733E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 7.2
+    }, {
+      "ts" : 1.795485385034401E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 24.22
+    }, {
+      "ts" : 1.795485386034175E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 25.25
+    }, {
+      "ts" : 1.795485387033903E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 25.42
+    }, {
+      "ts" : 1.7954853880346985E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 27.06
+    }, {
+      "ts" : 1.7954853890339315E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 33.22
+    }, {
+      "ts" : 1.7954853900339837E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 36.38
+    }, {
+      "ts" : 1.795485391034163E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 37.06
+    }, {
+      "ts" : 1.7954853920336056E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 37.57
+    }, {
+      "ts" : 1.795485393033406E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 43.06
+    }, {
+      "ts" : 1.7954853940328646E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 43.54
+    }, {
+      "ts" : 1.795485395032078E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 46.8
+    }, {
+      "ts" : 1.7954853960321283E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 46.8
+    }, {
+      "ts" : 1.7954853970317392E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 48.32
+    }, {
+      "ts" : 1.7954853980314283E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 48.79
+    }, {
+      "ts" : 1.7954853990317092E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 47.86
+    }, {
+      "ts" : 1.7954854000312278E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 48.79
+    }, {
+      "ts" : 1.795485401030991E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 49.73
+    }, {
+      "ts" : 1.7954854020311852E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 51.68
+    }, {
+      "ts" : 1.7954854030311007E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 50.56
+    }, {
+      "ts" : 1.7954854040241213E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 51.68
+    }, {
+      "ts" : 1.7954854050242958E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 48.72
+    }, {
+      "ts" : 1.7954854060244558E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 49.19
+    }, {
+      "ts" : 1.795485407023867E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 48.34
+    }, {
+      "ts" : 1.7954854080233414E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 48.46
+    }, {
+      "ts" : 1.7954854090227954E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 48.34
+    }, {
+      "ts" : 1.7954854100222855E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 48.46
+    }, {
+      "ts" : 1.795485411023028E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 48.34
+    }, {
+      "ts" : 1.7954854120224466E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 48.78
+    }, {
+      "ts" : 1.7954854130224571E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 38.86
+    }, {
+      "ts" : 1.7954854140224218E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 39.39
+    }, {
+      "ts" : 1.7954854150231998E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 40.67
+    }, {
+      "ts" : 1.7954854160229263E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 39.26
+    }, {
+      "ts" : 1.795485417027648E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 40.37
+    }, {
+      "ts" : 1.7954854180275624E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 44.83
+    }, {
+      "ts" : 1.7954854190276477E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 36.23
+    }, {
+      "ts" : 1.7954854200274808E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 37.0
+    }, {
+      "ts" : 1.7954854210275004E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 37.0
+    }, {
+      "ts" : 1.7954854220271115E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 33.61
+    }, {
+      "ts" : 1.7954854230274565E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 30.79
+    }, {
+      "ts" : 1.7954854240267448E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 30.81
+    }, {
+      "ts" : 1.7954854250262232E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 24.7
+    }, {
+      "ts" : 1.795485426026522E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 18.93
+    }, {
+      "ts" : 1.795485427025743E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 17.76
+    }, {
+      "ts" : 1.7954854280251875E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 15.56
+    }, {
+      "ts" : 1.7954854290251193E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 15.36
+    }, {
+      "ts" : 1.7954854300244136E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 17.97
+    }, {
+      "ts" : 1.7954854310237617E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 15.4
+    }, {
+      "ts" : 1.795485432023974E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 17.99
+    } ],
+    "events" : [ {
+      "ts" : 1.7954853200647008E9,
+      "entity" : "svc:catalogue",
+      "from_state" : "-",
+      "to_state" : "WARN",
+      "reason" : "incident opened: catalogue CPU 100% of limit"
+    }, {
+      "ts" : 1.7954853200647008E9,
+      "entity" : "svc:catalogue",
+      "from_state" : "UP",
+      "to_state" : "WARN",
+      "reason" : "catalogue CPU 100% of limit"
+    }, {
+      "ts" : 1.795485321064135E9,
+      "entity" : "catalogue",
+      "from_state" : "warning",
+      "to_state" : "critical",
+      "reason" : "escalated: catalogue CPU 102% of limit"
+    }, {
+      "ts" : 1.795485328062632E9,
+      "entity" : "edge:front-end->orders",
+      "from_state" : "-",
+      "to_state" : "DOWN",
+      "reason" : "incident opened: communication failure front-end -> orders"
+    }, {
+      "ts" : 1.7954853290619633E9,
+      "entity" : "svc:orders",
+      "from_state" : "-",
+      "to_state" : "WARN",
+      "reason" : "incident opened: orders error rate 50% (4/8 requests)"
+    }, {
+      "ts" : 1.7954853290619633E9,
+      "entity" : "svc:orders",
+      "from_state" : "UP",
+      "to_state" : "WARN",
+      "reason" : "orders error rate 50% (4/8 requests)"
+    }, {
+      "ts" : 1.7954853300616353E9,
+      "entity" : "svc:edge-router",
+      "from_state" : "-",
+      "to_state" : "WARN",
+      "reason" : "incident opened: edge-router error rate 44% (4/9 requests)"
+    }, {
+      "ts" : 1.7954853300616353E9,
+      "entity" : "svc:orders",
+      "from_state" : "-",
+      "to_state" : "WARN",
+      "reason" : "incident opened: orders latency 1649 ms (threshold 360 ms)"
+    }, {
+      "ts" : 1.7954853300616353E9,
+      "entity" : "orders",
+      "from_state" : "warning",
+      "to_state" : "critical",
+      "reason" : "escalated: orders error rate 67% (4/6 requests)"
+    }, {
+      "ts" : 1.7954853300616353E9,
+      "entity" : "svc:edge-router",
+      "from_state" : "UP",
+      "to_state" : "WARN",
+      "reason" : "edge-router error rate 44% (4/9 requests)"
+    }, {
+      "ts" : 1.7954853310617309E9,
+      "entity" : "svc:front-end",
+      "from_state" : "-",
+      "to_state" : "WARN",
+      "reason" : "incident opened: front-end error rate 25% (4/16 requests)"
+    }, {
+      "ts" : 1.7954853310617309E9,
+      "entity" : "svc:front-end",
+      "from_state" : "UP",
+      "to_state" : "WARN",
+      "reason" : "front-end error rate 25% (4/16 requests)"
+    }, {
+      "ts" : 1.795485332062276E9,
+      "entity" : "edge:external->edge-router",
+      "from_state" : "-",
+      "to_state" : "DOWN",
+      "reason" : "incident opened: communication failure external -> edge-router"
+    }, {
+      "ts" : 1.795485333062391E9,
+      "entity" : "svc:orders",
+      "from_state" : "WARN",
+      "to_state" : "DOWN",
+      "reason" : "orders error rate 67% (4/6 requests); orders latency 1675 ms (threshold 360 ms)"
+    }, {
+      "ts" : 1.7954853340628686E9,
+      "entity" : "svc:orders",
+      "from_state" : "-",
+      "to_state" : "DOWN",
+      "reason" : "incident opened: orders not responding to probes from 3/3 nodes"
+    }, {
+      "ts" : 1.79548533506222E9,
+      "entity" : "svc:orders",
+      "from_state" : "WARN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 6.0s: orders error rate 67% (4/6 requests)"
+    }, {
+      "ts" : 1.7954853370621502E9,
+      "entity" : "svc:orders",
+      "from_state" : "WARN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 7.0s: orders latency 1675 ms (threshold 360 ms)"
+    }, {
+      "ts" : 1.7954853370621502E9,
+      "entity" : "edge:external->edge-router",
+      "from_state" : "DOWN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 5.0s: communication failure external -> edge-router"
+    }, {
+      "ts" : 1.7954853390615296E9,
+      "entity" : "svc:edge-router",
+      "from_state" : "WARN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 9.0s: edge-router error rate 17% (4/24 requests)"
+    }, {
+      "ts" : 1.7954853390615296E9,
+      "entity" : "svc:front-end",
+      "from_state" : "WARN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 8.0s: front-end error rate 11% (4/36 requests)"
+    }, {
+      "ts" : 1.7954853390615296E9,
+      "entity" : "svc:edge-router",
+      "from_state" : "WARN",
+      "to_state" : "UP",
+      "reason" : ""
+    }, {
+      "ts" : 1.7954853390615296E9,
+      "entity" : "svc:front-end",
+      "from_state" : "WARN",
+      "to_state" : "UP",
+      "reason" : ""
+    }, {
+      "ts" : 1.795485340061589E9,
+      "entity" : "svc:front-end",
+      "from_state" : "-",
+      "to_state" : "DOWN",
+      "reason" : "incident opened: front-end is down: container restarting (restarts=3)"
+    }, {
+      "ts" : 1.795485340061589E9,
+      "entity" : "edge:front-end->orders",
+      "from_state" : "DOWN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 12.0s: communication failure front-end -> orders"
+    }, {
+      "ts" : 1.795485340061589E9,
+      "entity" : "svc:front-end",
+      "from_state" : "UP",
+      "to_state" : "DOWN",
+      "reason" : "front-end is down: container restarting (restarts=3)"
+    }, {
+      "ts" : 1.7954853420609887E9,
+      "entity" : "edge:edge-router->front-end",
+      "from_state" : "-",
+      "to_state" : "DOWN",
+      "reason" : "incident opened: communication failure edge-router -> front-end"
+    }, {
+      "ts" : 1.7954853430604749E9,
+      "entity" : "svc:edge-router",
+      "from_state" : "UP",
+      "to_state" : "DOWN",
+      "reason" : ""
+    }, {
+      "ts" : 1.7954853440508406E9,
+      "entity" : "svc:edge-router",
+      "from_state" : "-",
+      "to_state" : "DOWN",
+      "reason" : "incident opened: edge-router not responding to probes from 3/3 nodes"
+    }, {
+      "ts" : 1.7954853440508406E9,
+      "entity" : "svc:front-end",
+      "from_state" : "-",
+      "to_state" : "DOWN",
+      "reason" : "incident opened: front-end not responding to probes from 3/3 nodes"
+    }, {
+      "ts" : 1.79548534505092E9,
+      "entity" : "svc:orders",
+      "from_state" : "DOWN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 11.0s: orders not responding to probes from 3/3 nodes"
+    }, {
+      "ts" : 1.79548534505092E9,
+      "entity" : "svc:front-end",
+      "from_state" : "DOWN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 5.0s: front-end is down: container restarting (restarts=3)"
+    }, {
+      "ts" : 1.79548534505092E9,
+      "entity" : "svc:orders",
+      "from_state" : "DOWN",
+      "to_state" : "UP",
+      "reason" : ""
+    }, {
+      "ts" : 1.795485348050219E9,
+      "entity" : "svc:orders",
+      "from_state" : "-",
+      "to_state" : "WARN",
+      "reason" : "incident opened: orders CPU 89% of limit"
+    }, {
+      "ts" : 1.795485348050219E9,
+      "entity" : "svc:orders",
+      "from_state" : "UP",
+      "to_state" : "WARN",
+      "reason" : "orders CPU 89% of limit"
+    }, {
+      "ts" : 1.7954853490502884E9,
+      "entity" : "edge:edge-router->front-end",
+      "from_state" : "DOWN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 7.0s: communication failure edge-router -> front-end"
+    }, {
+      "ts" : 1.7954853510497465E9,
+      "entity" : "svc:edge-router",
+      "from_state" : "DOWN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 7.0s: edge-router not responding to probes from 3/3 nodes"
+    }, {
+      "ts" : 1.7954853510497465E9,
+      "entity" : "svc:front-end",
+      "from_state" : "DOWN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 7.0s: front-end not responding to probes from 3/3 nodes"
+    }, {
+      "ts" : 1.7954853510497465E9,
+      "entity" : "svc:edge-router",
+      "from_state" : "DOWN",
+      "to_state" : "UP",
+      "reason" : ""
+    }, {
+      "ts" : 1.7954853510497465E9,
+      "entity" : "svc:front-end",
+      "from_state" : "DOWN",
+      "to_state" : "UP",
+      "reason" : ""
+    }, {
+      "ts" : 1.7954853550484364E9,
+      "entity" : "svc:orders",
+      "from_state" : "WARN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 7.0s: orders CPU 48% of limit"
+    }, {
+      "ts" : 1.7954853550484364E9,
+      "entity" : "svc:orders",
+      "from_state" : "WARN",
+      "to_state" : "UP",
+      "reason" : ""
+    }, {
+      "ts" : 1.7954853590474293E9,
+      "entity" : "svc:catalogue",
+      "from_state" : "WARN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 39.0s: catalogue CPU 53% of limit"
+    }, {
+      "ts" : 1.7954853590474293E9,
+      "entity" : "svc:catalogue",
+      "from_state" : "WARN",
+      "to_state" : "UP",
+      "reason" : ""
+    }, {
+      "ts" : 1.795485386034175E9,
+      "entity" : "catalogue",
+      "from_state" : "RECOVERED",
+      "to_state" : "WARN",
+      "reason" : "re-opened (flap #1): catalogue CPU 102% of limit"
+    }, {
+      "ts" : 1.795485386034175E9,
+      "entity" : "svc:catalogue",
+      "from_state" : "UP",
+      "to_state" : "WARN",
+      "reason" : "catalogue CPU 102% of limit"
+    }, {
+      "ts" : 1.7954853890339315E9,
+      "entity" : "catalogue",
+      "from_state" : "warning",
+      "to_state" : "critical",
+      "reason" : "escalated: catalogue CPU 100% of limit"
+    }, {
+      "ts" : 1.795485427025743E9,
+      "entity" : "svc:catalogue",
+      "from_state" : "WARN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 107.0s: catalogue CPU 11% of limit"
+    }, {
+      "ts" : 1.795485427025743E9,
+      "entity" : "svc:catalogue",
+      "from_state" : "WARN",
+      "to_state" : "UP",
+      "reason" : ""
+    } ]
+  }
+}

@@ -1,0 +1,2536 @@
+{
+  "experiment" : "E3_delay",
+  "rep" : "1",
+  "title" : "tc netem delay 300 ms on catalogue egress",
+  "clock_offset_s" : 3.5762786865234375E-6,
+  "t_inject" : 1.7954934356040037E9,
+  "t_recover" : 1.7954934756040037E9,
+  "t_done" : 1.7954935030800035E9,
+  "detected" : true,
+  "t_onset" : 1.795493440951435E9,
+  "t_detect" : 1.7954934439506881E9,
+  "t_resolved" : 1.7954934979283476E9,
+  "detect_delay_s" : 8.347,
+  "onset_delay_s" : 5.347,
+  "recovery_delay_s" : 22.324,
+  "matched" : {
+    "id" : 158,
+    "key" : "svc:catalogue|latency",
+    "entity" : "catalogue",
+    "entity_type" : "svc",
+    "rule" : "latency",
+    "severity" : "warning",
+    "status" : "open",
+    "title" : "catalogue latency 903 ms (threshold 250 ms)",
+    "first_seen" : 1.795493440951435E9,
+    "opened_ts" : 1.7954934439506881E9,
+    "resolved_ts" : null,
+    "last_ts" : 1.7954934439506881E9,
+    "occurrences" : 1,
+    "flaps" : 0,
+    "evidence" : {
+      "source" : "passive p95 of inbound HTTP",
+      "value_ms" : 903.0,
+      "threshold_ms" : 250.0,
+      "baseline_p95_ms" : 8.1,
+      "samples" : 80,
+      "text" : "passive p95 of inbound HTTP = 903 ms > 250 ms"
+    },
+    "caused_by" : null,
+    "state" : "WARN",
+    "reopened_ts" : null
+  },
+  "resolved" : {
+    "id" : 158,
+    "key" : "svc:catalogue|latency",
+    "entity" : "catalogue",
+    "entity_type" : "svc",
+    "rule" : "latency",
+    "severity" : "critical",
+    "status" : "resolved",
+    "title" : "catalogue latency 601 ms (threshold 250 ms)",
+    "first_seen" : 1.795493440951435E9,
+    "opened_ts" : 1.7954934439506881E9,
+    "resolved_ts" : 1.7954934979283476E9,
+    "last_ts" : 1.7954934929311259E9,
+    "occurrences" : 50,
+    "flaps" : 0,
+    "evidence" : {
+      "source" : "passive p95 of inbound HTTP",
+      "value_ms" : 601.0,
+      "threshold_ms" : 250.0,
+      "baseline_p95_ms" : 8.1,
+      "samples" : 101,
+      "text" : "passive p95 of inbound HTTP = 601 ms > 250 ms"
+    },
+    "caused_by" : null,
+    "reopened_ts" : null
+  },
+  "expected" : [ {
+    "id" : 158,
+    "key" : "svc:catalogue|latency",
+    "entity" : "catalogue",
+    "entity_type" : "svc",
+    "rule" : "latency",
+    "severity" : "critical",
+    "status" : "resolved",
+    "title" : "catalogue latency 601 ms (threshold 250 ms)",
+    "first_seen" : 1.795493440951435E9,
+    "opened_ts" : 1.7954934439506881E9,
+    "resolved_ts" : 1.7954934979283476E9,
+    "last_ts" : 1.7954934929311259E9,
+    "occurrences" : 50,
+    "flaps" : 0,
+    "evidence" : {
+      "source" : "passive p95 of inbound HTTP",
+      "value_ms" : 601.0,
+      "threshold_ms" : 250.0,
+      "baseline_p95_ms" : 8.1,
+      "samples" : 101,
+      "text" : "passive p95 of inbound HTTP = 601 ms > 250 ms"
+    },
+    "caused_by" : null,
+    "reopened_ts" : null
+  } ],
+  "symptoms" : [ {
+    "id" : 160,
+    "key" : "svc:edge-router|latency",
+    "entity" : "edge-router",
+    "entity_type" : "svc",
+    "rule" : "latency",
+    "severity" : "critical",
+    "status" : "resolved",
+    "title" : "edge-router latency 947 ms (threshold 250 ms)",
+    "first_seen" : 1.7954934429505148E9,
+    "opened_ts" : 1.7954934459496684E9,
+    "resolved_ts" : 1.7954934969289796E9,
+    "last_ts" : 1.7954934919315403E9,
+    "occurrences" : 47,
+    "flaps" : 0,
+    "evidence" : {
+      "source" : "passive p95 of inbound HTTP",
+      "value_ms" : 946.7,
+      "threshold_ms" : 250.0,
+      "baseline_p95_ms" : 80.1,
+      "samples" : 181,
+      "text" : "passive p95 of inbound HTTP = 947 ms > 250 ms | symptom: downstream front-end is degraded"
+    },
+    "caused_by" : "svc:front-end",
+    "reopened_ts" : null
+  }, {
+    "id" : 161,
+    "key" : "svc:front-end|latency",
+    "entity" : "front-end",
+    "entity_type" : "svc",
+    "rule" : "latency",
+    "severity" : "critical",
+    "status" : "resolved",
+    "title" : "front-end latency 613 ms (threshold 250 ms)",
+    "first_seen" : 1.7954934429505148E9,
+    "opened_ts" : 1.7954934459496684E9,
+    "resolved_ts" : 1.7954934969289796E9,
+    "last_ts" : 1.7954934919315403E9,
+    "occurrences" : 47,
+    "flaps" : 0,
+    "evidence" : {
+      "source" : "passive p95 of inbound HTTP",
+      "value_ms" : 612.9,
+      "threshold_ms" : 250.0,
+      "baseline_p95_ms" : 42.7,
+      "samples" : 208,
+      "text" : "passive p95 of inbound HTTP = 613 ms > 250 ms | symptom: downstream catalogue is degraded"
+    },
+    "caused_by" : "svc:catalogue",
+    "reopened_ts" : null
+  }, {
+    "id" : 162,
+    "key" : "edge:edge-router->front-end|edge_latency",
+    "entity" : "edge-router->front-end",
+    "entity_type" : "edge",
+    "rule" : "edge_latency",
+    "severity" : "critical",
+    "status" : "resolved",
+    "title" : "slow calls edge-router -> front-end: p95 613 ms",
+    "first_seen" : 1.7954934429505148E9,
+    "opened_ts" : 1.7954934459496684E9,
+    "resolved_ts" : 1.7954934969289796E9,
+    "last_ts" : 1.7954934919315403E9,
+    "occurrences" : 47,
+    "flaps" : 0,
+    "evidence" : {
+      "source" : "passive HTTP observation",
+      "p95_ms" : 612.9,
+      "baseline_p95_ms" : 42.7,
+      "samples" : 208,
+      "text" : "p95 613 ms > 250 ms"
+    },
+    "caused_by" : "svc:front-end",
+    "reopened_ts" : null
+  }, {
+    "id" : 163,
+    "key" : "edge:external->edge-router|edge_latency",
+    "entity" : "external->edge-router",
+    "entity_type" : "edge",
+    "rule" : "edge_latency",
+    "severity" : "critical",
+    "status" : "resolved",
+    "title" : "slow calls external -> edge-router: p95 947 ms",
+    "first_seen" : 1.7954934429505148E9,
+    "opened_ts" : 1.7954934459496684E9,
+    "resolved_ts" : 1.7954934969289796E9,
+    "last_ts" : 1.7954934919315403E9,
+    "occurrences" : 47,
+    "flaps" : 0,
+    "evidence" : {
+      "source" : "passive HTTP observation",
+      "p95_ms" : 946.7,
+      "baseline_p95_ms" : 80.1,
+      "samples" : 181,
+      "text" : "p95 947 ms > 250 ms"
+    },
+    "caused_by" : "svc:edge-router",
+    "reopened_ts" : null
+  }, {
+    "id" : 159,
+    "key" : "edge:front-end->catalogue|edge_latency",
+    "entity" : "front-end->catalogue",
+    "entity_type" : "edge",
+    "rule" : "edge_latency",
+    "severity" : "critical",
+    "status" : "resolved",
+    "title" : "slow calls front-end -> catalogue: p95 601 ms",
+    "first_seen" : 1.795493440951435E9,
+    "opened_ts" : 1.7954934439506881E9,
+    "resolved_ts" : 1.7954934979283476E9,
+    "last_ts" : 1.7954934929311259E9,
+    "occurrences" : 50,
+    "flaps" : 0,
+    "evidence" : {
+      "source" : "passive HTTP observation",
+      "p95_ms" : 601.0,
+      "baseline_p95_ms" : 8.1,
+      "samples" : 101,
+      "text" : "p95 601 ms > 250 ms"
+    },
+    "caused_by" : "svc:catalogue",
+    "reopened_ts" : null
+  } ],
+  "unexpected" : [ ],
+  "before_inject" : [ {
+    "id" : 154,
+    "key" : "svc:orders|latency",
+    "entity" : "orders",
+    "entity_type" : "svc",
+    "rule" : "latency",
+    "severity" : "warning",
+    "status" : "resolved",
+    "title" : "orders latency 430 ms (threshold 250 ms)",
+    "first_seen" : 1.795493414945908E9,
+    "opened_ts" : 1.795493351953958E9,
+    "resolved_ts" : 1.7954934239408906E9,
+    "last_ts" : 1.7954934189433458E9,
+    "occurrences" : 3,
+    "flaps" : 1,
+    "evidence" : {
+      "source" : "passive p95 of inbound HTTP",
+      "value_ms" : 430.1,
+      "threshold_ms" : 250.0,
+      "baseline_p95_ms" : 57.7,
+      "samples" : 12,
+      "text" : "passive p95 of inbound HTTP = 430 ms > 250 ms | symptom: downstream payment is degraded"
+    },
+    "caused_by" : "svc:payment",
+    "reopened_ts" : 1.795493417943571E9
+  }, {
+    "id" : 155,
+    "key" : "svc:payment|latency",
+    "entity" : "payment",
+    "entity_type" : "svc",
+    "rule" : "latency",
+    "severity" : "warning",
+    "status" : "resolved",
+    "title" : "payment latency 386 ms (threshold 250 ms)",
+    "first_seen" : 1.795493414945908E9,
+    "opened_ts" : 1.795493351953958E9,
+    "resolved_ts" : 1.7954934239408906E9,
+    "last_ts" : 1.7954934189433458E9,
+    "occurrences" : 3,
+    "flaps" : 1,
+    "evidence" : {
+      "source" : "passive p95 of inbound HTTP",
+      "value_ms" : 385.9,
+      "threshold_ms" : 250.0,
+      "baseline_p95_ms" : 37.5,
+      "samples" : 12,
+      "text" : "passive p95 of inbound HTTP = 386 ms > 250 ms"
+    },
+    "caused_by" : "svc:payment",
+    "reopened_ts" : 1.795493417943571E9
+  }, {
+    "id" : 156,
+    "key" : "edge:front-end->orders|edge_latency",
+    "entity" : "front-end->orders",
+    "entity_type" : "edge",
+    "rule" : "edge_latency",
+    "severity" : "warning",
+    "status" : "resolved",
+    "title" : "slow calls front-end -> orders: p95 430 ms",
+    "first_seen" : 1.795493414945908E9,
+    "opened_ts" : 1.795493351953958E9,
+    "resolved_ts" : 1.7954934239408906E9,
+    "last_ts" : 1.7954934189433458E9,
+    "occurrences" : 3,
+    "flaps" : 1,
+    "evidence" : {
+      "source" : "passive HTTP observation",
+      "p95_ms" : 430.1,
+      "baseline_p95_ms" : 88.9,
+      "samples" : 12,
+      "text" : "p95 430 ms > 267 ms"
+    },
+    "caused_by" : "svc:orders",
+    "reopened_ts" : 1.795493417943571E9
+  }, {
+    "id" : 157,
+    "key" : "edge:orders->payment|edge_latency",
+    "entity" : "orders->payment",
+    "entity_type" : "edge",
+    "rule" : "edge_latency",
+    "severity" : "warning",
+    "status" : "resolved",
+    "title" : "slow calls orders -> payment: p95 386 ms",
+    "first_seen" : 1.795493414945908E9,
+    "opened_ts" : 1.795493351953958E9,
+    "resolved_ts" : 1.7954934239408906E9,
+    "last_ts" : 1.7954934189433458E9,
+    "occurrences" : 3,
+    "flaps" : 1,
+    "evidence" : {
+      "source" : "passive HTTP observation",
+      "p95_ms" : 385.9,
+      "baseline_p95_ms" : 42.1,
+      "samples" : 12,
+      "text" : "p95 386 ms > 250 ms"
+    },
+    "caused_by" : "svc:payment",
+    "reopened_ts" : 1.795493417943571E9
+  } ],
+  "aftershock" : [ ],
+  "remediation" : [ ],
+  "screenshots" : {
+    "overview_fault" : "screenshots/E3_delay_fault_overview.png",
+    "map_fault" : "screenshots/E3_delay_fault_map.png",
+    "overview_recovered" : "screenshots/E3_delay_recovered_overview.png"
+  },
+  "series" : {
+    "p95" : [ {
+      "ts" : 1.7954933759545934E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.0
+    }, {
+      "ts" : 1.795493376954479E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.05
+    }, {
+      "ts" : 1.7954933779545982E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.74
+    }, {
+      "ts" : 1.7954933789546168E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.74
+    }, {
+      "ts" : 1.795493379954011E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.53
+    }, {
+      "ts" : 1.7954933809533997E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.41
+    }, {
+      "ts" : 1.7954933819525948E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.37
+    }, {
+      "ts" : 1.7954933829519932E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.36
+    }, {
+      "ts" : 1.795493383951216E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.37
+    }, {
+      "ts" : 1.7954933849504495E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.34
+    }, {
+      "ts" : 1.795493385950052E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.34
+    }, {
+      "ts" : 1.7954933869499834E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.34
+    }, {
+      "ts" : 1.7954933879428308E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.34
+    }, {
+      "ts" : 1.7954933889422383E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.35
+    }, {
+      "ts" : 1.7954933899420285E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.35
+    }, {
+      "ts" : 1.7954933909415934E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.34
+    }, {
+      "ts" : 1.7954933919413855E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 1.99
+    }, {
+      "ts" : 1.7954933929407582E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.01
+    }, {
+      "ts" : 1.7954933939402962E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 1.81
+    }, {
+      "ts" : 1.7954933949396408E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.29
+    }, {
+      "ts" : 1.795493395938937E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.29
+    }, {
+      "ts" : 1.7954933969384263E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.23
+    }, {
+      "ts" : 1.7954933979394462E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.23
+    }, {
+      "ts" : 1.7954933989394364E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 7.19
+    }, {
+      "ts" : 1.7954933999394271E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 7.19
+    }, {
+      "ts" : 1.7954934009392726E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 9.57
+    }, {
+      "ts" : 1.7954934019389923E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 10.24
+    }, {
+      "ts" : 1.79549340293849E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 9.23
+    }, {
+      "ts" : 1.7954934039401145E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 10.24
+    }, {
+      "ts" : 1.7954934049396708E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 9.1
+    }, {
+      "ts" : 1.7954934059389253E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 10.24
+    }, {
+      "ts" : 1.7954934069385304E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 11.61
+    }, {
+      "ts" : 1.795493407938414E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 11.61
+    }, {
+      "ts" : 1.7954934089474847E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 10.24
+    }, {
+      "ts" : 1.7954934099472904E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 10.24
+    }, {
+      "ts" : 1.7954934109473417E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 8.85
+    }, {
+      "ts" : 1.795493411947222E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 8.85
+    }, {
+      "ts" : 1.7954934129464471E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 7.95
+    }, {
+      "ts" : 1.795493413945888E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 8.59
+    }, {
+      "ts" : 1.795493414945908E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 9.44
+    }, {
+      "ts" : 1.7954934159460115E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 6.04
+    }, {
+      "ts" : 1.795493416945512E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 5.88
+    }, {
+      "ts" : 1.795493417943571E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 5.15
+    }, {
+      "ts" : 1.7954934189433458E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 4.7
+    }, {
+      "ts" : 1.7954934199427557E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.5
+    }, {
+      "ts" : 1.7954934209423745E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.57
+    }, {
+      "ts" : 1.7954934219423466E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.66
+    }, {
+      "ts" : 1.7954934229416447E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 4.41
+    }, {
+      "ts" : 1.7954934239408906E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 4.41
+    }, {
+      "ts" : 1.7954934249403634E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.92
+    }, {
+      "ts" : 1.7954934259402962E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.03
+    }, {
+      "ts" : 1.795493426939449E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.95
+    }, {
+      "ts" : 1.7954934279396622E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 4.28
+    }, {
+      "ts" : 1.795493428939338E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.91
+    }, {
+      "ts" : 1.7954934299391098E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.57
+    }, {
+      "ts" : 1.7954934309385028E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.95
+    }, {
+      "ts" : 1.795493431954949E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 4.4
+    }, {
+      "ts" : 1.7954934329543028E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.9
+    }, {
+      "ts" : 1.79549343395421E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.53
+    }, {
+      "ts" : 1.7954934349541073E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.4
+    }, {
+      "ts" : 1.7954934359534345E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.45
+    }, {
+      "ts" : 1.795493436952903E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.57
+    }, {
+      "ts" : 1.7954934379527366E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.58
+    }, {
+      "ts" : 1.7954934389527633E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 4.15
+    }, {
+      "ts" : 1.7954934399519634E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 4.3
+    }, {
+      "ts" : 1.795493440951435E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 901.98
+    }, {
+      "ts" : 1.7954934419507906E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 902.11
+    }, {
+      "ts" : 1.7954934429505148E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 902.78
+    }, {
+      "ts" : 1.7954934439506881E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 903.03
+    }, {
+      "ts" : 1.795493444950337E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 903.09
+    }, {
+      "ts" : 1.7954934459496684E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 903.64
+    }, {
+      "ts" : 1.7954934469490733E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 916.45
+    }, {
+      "ts" : 1.7954934479441013E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 923.99
+    }, {
+      "ts" : 1.795493448943777E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 923.04
+    }, {
+      "ts" : 1.7954934499430585E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 1045.44
+    }, {
+      "ts" : 1.7954934509424222E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 1223.39
+    }, {
+      "ts" : 1.7954934519485989E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 1401.33
+    }, {
+      "ts" : 1.7954934529481783E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2113.83
+    }, {
+      "ts" : 1.7954934539477322E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2114.04
+    }, {
+      "ts" : 1.7954934549471018E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2115.01
+    }, {
+      "ts" : 1.7954934559466422E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2115.63
+    }, {
+      "ts" : 1.7954934569460614E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2115.17
+    }, {
+      "ts" : 1.7954934579454432E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2115.47
+    }, {
+      "ts" : 1.795493458945008E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2115.01
+    }, {
+      "ts" : 1.7954934599450295E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2114.32
+    }, {
+      "ts" : 1.7954934609447644E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2115.11
+    }, {
+      "ts" : 1.7954934619441423E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2115.13
+    }, {
+      "ts" : 1.7954934629435499E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2115.01
+    }, {
+      "ts" : 1.79549346394274E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2115.06
+    }, {
+      "ts" : 1.7954934649419916E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2114.28
+    }, {
+      "ts" : 1.7954934659419038E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2114.32
+    }, {
+      "ts" : 1.7954934669415123E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2115.04
+    }, {
+      "ts" : 1.7954934679448073E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2115.13
+    }, {
+      "ts" : 1.7954934689440644E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2115.01
+    }, {
+      "ts" : 1.79549346994428E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2115.06
+    }, {
+      "ts" : 1.7954934709443629E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2115.09
+    }, {
+      "ts" : 1.7954934719444265E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2115.13
+    }, {
+      "ts" : 1.7954934729441614E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2115.06
+    }, {
+      "ts" : 1.7954934739434695E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2109.57
+    }, {
+      "ts" : 1.795493474943068E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2107.29
+    }, {
+      "ts" : 1.79549347594302E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2108.2
+    }, {
+      "ts" : 1.7954934769425561E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2107.29
+    }, {
+      "ts" : 1.7954934779370146E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2107.75
+    }, {
+      "ts" : 1.7954934789363685E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2105.91
+    }, {
+      "ts" : 1.7954934799363406E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 1718.17
+    }, {
+      "ts" : 1.7954934809358022E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 1197.73
+    }, {
+      "ts" : 1.795493481935428E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 1241.1
+    }, {
+      "ts" : 1.795493482935293E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 936.52
+    }, {
+      "ts" : 1.7954934839348817E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 927.62
+    }, {
+      "ts" : 1.7954934849341683E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 914.06
+    }, {
+      "ts" : 1.79549348593373E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 902.55
+    }, {
+      "ts" : 1.7954934869338257E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 902.42
+    }, {
+      "ts" : 1.7954934879337077E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 902.19
+    }, {
+      "ts" : 1.7954934889331644E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 902.02
+    }, {
+      "ts" : 1.7954934899326062E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 902.02
+    }, {
+      "ts" : 1.795493490932152E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 901.88
+    }, {
+      "ts" : 1.7954934919315403E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 901.88
+    }, {
+      "ts" : 1.7954934929311259E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 600.99
+    }, {
+      "ts" : 1.7954934939303951E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 4.71
+    }, {
+      "ts" : 1.7954934949301658E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.16
+    }, {
+      "ts" : 1.7954934959295607E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 3.16
+    }, {
+      "ts" : 1.7954934969289796E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.73
+    }, {
+      "ts" : 1.7954934979283476E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.74
+    }, {
+      "ts" : 1.7954934989279115E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.55
+    }, {
+      "ts" : 1.7954934999276018E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.6
+    }, {
+      "ts" : 1.7954935009277034E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.53
+    }, {
+      "ts" : 1.795493501926967E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.62
+    }, {
+      "ts" : 1.7954935029265792E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.5
+    }, {
+      "ts" : 1.7954935039257734E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.6
+    }, {
+      "ts" : 1.7954935049273555E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.5
+    }, {
+      "ts" : 1.7954935059278154E9,
+      "entity" : "svc:catalogue",
+      "metric" : "p95_ms",
+      "value" : 2.59
+    } ],
+    "probe_l7" : [ {
+      "ts" : 1.7954933759545934E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.72
+    }, {
+      "ts" : 1.795493376954479E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.62
+    }, {
+      "ts" : 1.7954933779545982E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.62
+    }, {
+      "ts" : 1.7954933789546168E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.62
+    }, {
+      "ts" : 1.795493379954011E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.62
+    }, {
+      "ts" : 1.7954933809533997E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 2.74
+    }, {
+      "ts" : 1.7954933819525948E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 2.74
+    }, {
+      "ts" : 1.7954933829519932E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.67
+    }, {
+      "ts" : 1.795493383951216E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.67
+    }, {
+      "ts" : 1.7954933849504495E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.18
+    }, {
+      "ts" : 1.795493385950052E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.18
+    }, {
+      "ts" : 1.7954933869499834E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.73
+    }, {
+      "ts" : 1.7954933879428308E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.73
+    }, {
+      "ts" : 1.7954933889422383E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.48
+    }, {
+      "ts" : 1.7954933899420285E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.48
+    }, {
+      "ts" : 1.7954933909415934E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.34
+    }, {
+      "ts" : 1.7954933919413855E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.34
+    }, {
+      "ts" : 1.7954933929407582E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.48
+    }, {
+      "ts" : 1.7954933939402962E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.48
+    }, {
+      "ts" : 1.7954933949396408E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.05
+    }, {
+      "ts" : 1.795493395938937E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.05
+    }, {
+      "ts" : 1.7954933969384263E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.96
+    }, {
+      "ts" : 1.7954933979394462E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.96
+    }, {
+      "ts" : 1.7954933989394364E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 2.08
+    }, {
+      "ts" : 1.7954933999394271E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 2.08
+    }, {
+      "ts" : 1.7954934009392726E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 3.14
+    }, {
+      "ts" : 1.7954934019389923E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 3.14
+    }, {
+      "ts" : 1.79549340293849E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.49
+    }, {
+      "ts" : 1.7954934039401145E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.49
+    }, {
+      "ts" : 1.7954934049396708E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.47
+    }, {
+      "ts" : 1.7954934059389253E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.47
+    }, {
+      "ts" : 1.7954934069385304E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.94
+    }, {
+      "ts" : 1.795493407938414E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.94
+    }, {
+      "ts" : 1.7954934089474847E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.48
+    }, {
+      "ts" : 1.7954934099472904E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.48
+    }, {
+      "ts" : 1.7954934109473417E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.48
+    }, {
+      "ts" : 1.795493411947222E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.48
+    }, {
+      "ts" : 1.7954934129464471E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.39
+    }, {
+      "ts" : 1.795493413945888E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.39
+    }, {
+      "ts" : 1.795493414945908E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.4
+    }, {
+      "ts" : 1.7954934159460115E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.4
+    }, {
+      "ts" : 1.795493416945512E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.62
+    }, {
+      "ts" : 1.795493417943571E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.62
+    }, {
+      "ts" : 1.7954934189433458E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.65
+    }, {
+      "ts" : 1.7954934199427557E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.65
+    }, {
+      "ts" : 1.7954934209423745E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.65
+    }, {
+      "ts" : 1.7954934219423466E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.65
+    }, {
+      "ts" : 1.7954934229416447E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.53
+    }, {
+      "ts" : 1.7954934239408906E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.53
+    }, {
+      "ts" : 1.7954934249403634E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.53
+    }, {
+      "ts" : 1.7954934259402962E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.53
+    }, {
+      "ts" : 1.795493426939449E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.46
+    }, {
+      "ts" : 1.7954934279396622E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.46
+    }, {
+      "ts" : 1.795493428939338E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.63
+    }, {
+      "ts" : 1.7954934299391098E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.63
+    }, {
+      "ts" : 1.7954934309385028E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.86
+    }, {
+      "ts" : 1.795493431954949E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.86
+    }, {
+      "ts" : 1.7954934329543028E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.86
+    }, {
+      "ts" : 1.79549343395421E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.86
+    }, {
+      "ts" : 1.7954934349541073E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.6
+    }, {
+      "ts" : 1.7954934359534345E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.6
+    }, {
+      "ts" : 1.795493436952903E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.6
+    }, {
+      "ts" : 1.7954934379527366E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.6
+    }, {
+      "ts" : 1.7954934389527633E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 2.67
+    }, {
+      "ts" : 1.7954934399519634E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 2.67
+    }, {
+      "ts" : 1.795493440951435E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.49
+    }, {
+      "ts" : 1.7954934419507906E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.49
+    }, {
+      "ts" : 1.7954934429505148E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.52
+    }, {
+      "ts" : 1.7954934439506881E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.52
+    }, {
+      "ts" : 1.795493444950337E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.52
+    }, {
+      "ts" : 1.7954934459496684E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.52
+    }, {
+      "ts" : 1.7954934469490733E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.58
+    }, {
+      "ts" : 1.7954934479441013E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.58
+    }, {
+      "ts" : 1.795493448943777E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.59
+    }, {
+      "ts" : 1.7954934499430585E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.59
+    }, {
+      "ts" : 1.7954934509424222E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.62
+    }, {
+      "ts" : 1.7954934519485989E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.62
+    }, {
+      "ts" : 1.7954934529481783E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 302.6
+    }, {
+      "ts" : 1.7954934539477322E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 302.6
+    }, {
+      "ts" : 1.7954934549471018E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.65
+    }, {
+      "ts" : 1.7954934559466422E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.65
+    }, {
+      "ts" : 1.7954934569460614E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.61
+    }, {
+      "ts" : 1.7954934579454432E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.61
+    }, {
+      "ts" : 1.795493458945008E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.65
+    }, {
+      "ts" : 1.7954934599450295E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.65
+    }, {
+      "ts" : 1.7954934609447644E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.72
+    }, {
+      "ts" : 1.7954934619441423E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.72
+    }, {
+      "ts" : 1.7954934629435499E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.72
+    }, {
+      "ts" : 1.79549346394274E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.72
+    }, {
+      "ts" : 1.7954934649419916E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.67
+    }, {
+      "ts" : 1.7954934659419038E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.67
+    }, {
+      "ts" : 1.7954934669415123E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.66
+    }, {
+      "ts" : 1.7954934679448073E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.66
+    }, {
+      "ts" : 1.7954934689440644E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.66
+    }, {
+      "ts" : 1.79549346994428E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.66
+    }, {
+      "ts" : 1.7954934709443629E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.66
+    }, {
+      "ts" : 1.7954934719444265E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.66
+    }, {
+      "ts" : 1.7954934729441614E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.43
+    }, {
+      "ts" : 1.7954934739434695E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.43
+    }, {
+      "ts" : 1.795493474943068E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.43
+    }, {
+      "ts" : 1.79549347594302E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.43
+    }, {
+      "ts" : 1.7954934769425561E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.42
+    }, {
+      "ts" : 1.7954934779370146E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 300.42
+    }, {
+      "ts" : 1.7954934789363685E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 150.8
+    }, {
+      "ts" : 1.7954934799363406E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 150.8
+    }, {
+      "ts" : 1.7954934809358022E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.67
+    }, {
+      "ts" : 1.795493481935428E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.67
+    }, {
+      "ts" : 1.795493482935293E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.66
+    }, {
+      "ts" : 1.7954934839348817E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.66
+    }, {
+      "ts" : 1.7954934849341683E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.14
+    }, {
+      "ts" : 1.79549348593373E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.14
+    }, {
+      "ts" : 1.7954934869338257E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.14
+    }, {
+      "ts" : 1.7954934879337077E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.14
+    }, {
+      "ts" : 1.7954934889331644E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.14
+    }, {
+      "ts" : 1.7954934899326062E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.14
+    }, {
+      "ts" : 1.795493490932152E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.81
+    }, {
+      "ts" : 1.7954934919315403E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.81
+    }, {
+      "ts" : 1.7954934929311259E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.88
+    }, {
+      "ts" : 1.7954934939303951E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.88
+    }, {
+      "ts" : 1.7954934949301658E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.93
+    }, {
+      "ts" : 1.7954934959295607E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.93
+    }, {
+      "ts" : 1.7954934969289796E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.28
+    }, {
+      "ts" : 1.7954934979283476E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.28
+    }, {
+      "ts" : 1.7954934989279115E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.29
+    }, {
+      "ts" : 1.7954934999276018E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.29
+    }, {
+      "ts" : 1.7954935009277034E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.29
+    }, {
+      "ts" : 1.795493501926967E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 1.29
+    }, {
+      "ts" : 1.7954935029265792E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.87
+    }, {
+      "ts" : 1.7954935039257734E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.87
+    }, {
+      "ts" : 1.7954935049273555E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.62
+    }, {
+      "ts" : 1.7954935059278154E9,
+      "entity" : "svc:catalogue",
+      "metric" : "probe_l7_ms",
+      "value" : 0.62
+    } ],
+    "fe_p95" : [ {
+      "ts" : 1.7954933759545934E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 20.49
+    }, {
+      "ts" : 1.795493376954479E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 21.28
+    }, {
+      "ts" : 1.7954933779545982E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 23.64
+    }, {
+      "ts" : 1.7954933789546168E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 23.76
+    }, {
+      "ts" : 1.795493379954011E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 24.24
+    }, {
+      "ts" : 1.7954933809533997E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 18.39
+    }, {
+      "ts" : 1.7954933819525948E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 17.8
+    }, {
+      "ts" : 1.7954933829519932E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 17.96
+    }, {
+      "ts" : 1.795493383951216E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 18.16
+    }, {
+      "ts" : 1.7954933849504495E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 17.93
+    }, {
+      "ts" : 1.795493385950052E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 18.11
+    }, {
+      "ts" : 1.7954933869499834E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 17.91
+    }, {
+      "ts" : 1.7954933879428308E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 14.72
+    }, {
+      "ts" : 1.7954933889422383E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 14.68
+    }, {
+      "ts" : 1.7954933899420285E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 14.61
+    }, {
+      "ts" : 1.7954933909415934E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 14.66
+    }, {
+      "ts" : 1.7954933919413855E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 14.62
+    }, {
+      "ts" : 1.7954933929407582E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 14.62
+    }, {
+      "ts" : 1.7954933939402962E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 14.91
+    }, {
+      "ts" : 1.7954933949396408E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 12.86
+    }, {
+      "ts" : 1.795493395938937E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 12.96
+    }, {
+      "ts" : 1.7954933969384263E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 14.05
+    }, {
+      "ts" : 1.7954933979394462E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 14.16
+    }, {
+      "ts" : 1.7954933989394364E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 16.19
+    }, {
+      "ts" : 1.7954933999394271E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 16.21
+    }, {
+      "ts" : 1.7954934009392726E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 28.66
+    }, {
+      "ts" : 1.7954934019389923E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 29.51
+    }, {
+      "ts" : 1.79549340293849E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 28.69
+    }, {
+      "ts" : 1.7954934039401145E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 30.46
+    }, {
+      "ts" : 1.7954934049396708E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 28.78
+    }, {
+      "ts" : 1.7954934059389253E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 30.78
+    }, {
+      "ts" : 1.7954934069385304E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 29.31
+    }, {
+      "ts" : 1.795493407938414E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 29.35
+    }, {
+      "ts" : 1.7954934089474847E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 28.56
+    }, {
+      "ts" : 1.7954934099472904E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 28.59
+    }, {
+      "ts" : 1.7954934109473417E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 27.9
+    }, {
+      "ts" : 1.795493411947222E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 27.94
+    }, {
+      "ts" : 1.7954934129464471E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 27.86
+    }, {
+      "ts" : 1.795493413945888E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 28.29
+    }, {
+      "ts" : 1.795493414945908E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 29.04
+    }, {
+      "ts" : 1.7954934159460115E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 27.4
+    }, {
+      "ts" : 1.795493416945512E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 27.58
+    }, {
+      "ts" : 1.795493417943571E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 28.22
+    }, {
+      "ts" : 1.7954934189433458E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 26.31
+    }, {
+      "ts" : 1.7954934199427557E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 23.3
+    }, {
+      "ts" : 1.7954934209423745E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 24.09
+    }, {
+      "ts" : 1.7954934219423466E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 24.37
+    }, {
+      "ts" : 1.7954934229416447E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 24.56
+    }, {
+      "ts" : 1.7954934239408906E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 24.76
+    }, {
+      "ts" : 1.7954934249403634E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 23.56
+    }, {
+      "ts" : 1.7954934259402962E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 22.04
+    }, {
+      "ts" : 1.795493426939449E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 20.85
+    }, {
+      "ts" : 1.7954934279396622E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 20.74
+    }, {
+      "ts" : 1.795493428939338E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 25.94
+    }, {
+      "ts" : 1.7954934299391098E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 28.1
+    }, {
+      "ts" : 1.7954934309385028E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 26.24
+    }, {
+      "ts" : 1.795493431954949E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 28.19
+    }, {
+      "ts" : 1.7954934329543028E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 23.04
+    }, {
+      "ts" : 1.79549343395421E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 22.69
+    }, {
+      "ts" : 1.7954934349541073E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 29.25
+    }, {
+      "ts" : 1.7954934359534345E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 29.62
+    }, {
+      "ts" : 1.795493436952903E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 29.25
+    }, {
+      "ts" : 1.7954934379527366E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 29.6
+    }, {
+      "ts" : 1.7954934389527633E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 32.07
+    }, {
+      "ts" : 1.7954934399519634E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 32.07
+    }, {
+      "ts" : 1.795493440951435E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 68.16
+    }, {
+      "ts" : 1.7954934419507906E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 83.79
+    }, {
+      "ts" : 1.7954934429505148E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 906.7
+    }, {
+      "ts" : 1.7954934439506881E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 907.62
+    }, {
+      "ts" : 1.795493444950337E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1123.01
+    }, {
+      "ts" : 1.7954934459496684E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1206.27
+    }, {
+      "ts" : 1.7954934469490733E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1209.14
+    }, {
+      "ts" : 1.7954934479441013E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1209.57
+    }, {
+      "ts" : 1.795493448943777E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1209.95
+    }, {
+      "ts" : 1.7954934499430585E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1210.3
+    }, {
+      "ts" : 1.7954934509424222E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1213.44
+    }, {
+      "ts" : 1.7954934519485989E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1213.62
+    }, {
+      "ts" : 1.7954934529481783E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1217.16
+    }, {
+      "ts" : 1.7954934539477322E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1224.47
+    }, {
+      "ts" : 1.7954934549471018E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1230.36
+    }, {
+      "ts" : 1.7954934559466422E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1290.66
+    }, {
+      "ts" : 1.7954934569460614E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1888.55
+    }, {
+      "ts" : 1.7954934579454432E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 2019.98
+    }, {
+      "ts" : 1.795493458945008E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1800.93
+    }, {
+      "ts" : 1.7954934599450295E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1231.22
+    }, {
+      "ts" : 1.7954934609447644E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 2348.96
+    }, {
+      "ts" : 1.7954934619441423E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 2410.02
+    }, {
+      "ts" : 1.7954934629435499E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 2303.7
+    }, {
+      "ts" : 1.79549346394274E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 2348.96
+    }, {
+      "ts" : 1.7954934649419916E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1847.77
+    }, {
+      "ts" : 1.7954934659419038E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1934.38
+    }, {
+      "ts" : 1.7954934669415123E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 2107.6
+    }, {
+      "ts" : 1.7954934679448073E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 2273.53
+    }, {
+      "ts" : 1.7954934689440644E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 2168.38
+    }, {
+      "ts" : 1.79549346994428E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 2239.23
+    }, {
+      "ts" : 1.7954934709443629E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1982.35
+    }, {
+      "ts" : 1.7954934719444265E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 2109.43
+    }, {
+      "ts" : 1.7954934729441614E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1898.85
+    }, {
+      "ts" : 1.7954934739434695E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1314.35
+    }, {
+      "ts" : 1.795493474943068E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1898.85
+    }, {
+      "ts" : 1.79549347594302E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1315.27
+    }, {
+      "ts" : 1.7954934769425561E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1263.27
+    }, {
+      "ts" : 1.7954934779370146E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1266.38
+    }, {
+      "ts" : 1.7954934789363685E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1272.61
+    }, {
+      "ts" : 1.7954934799363406E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1235.77
+    }, {
+      "ts" : 1.7954934809358022E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1223.35
+    }, {
+      "ts" : 1.795493481935428E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1225.26
+    }, {
+      "ts" : 1.795493482935293E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1215.97
+    }, {
+      "ts" : 1.7954934839348817E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1214.07
+    }, {
+      "ts" : 1.7954934849341683E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1213.05
+    }, {
+      "ts" : 1.79549348593373E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1206.07
+    }, {
+      "ts" : 1.7954934869338257E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1205.92
+    }, {
+      "ts" : 1.7954934879337077E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1205.77
+    }, {
+      "ts" : 1.7954934889331644E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 1204.89
+    }, {
+      "ts" : 1.7954934899326062E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 910.05
+    }, {
+      "ts" : 1.795493490932152E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 571.28
+    }, {
+      "ts" : 1.7954934919315403E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 612.85
+    }, {
+      "ts" : 1.7954934929311259E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 35.8
+    }, {
+      "ts" : 1.7954934939303951E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 30.43
+    }, {
+      "ts" : 1.7954934949301658E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 30.11
+    }, {
+      "ts" : 1.7954934959295607E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 30.41
+    }, {
+      "ts" : 1.7954934969289796E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 29.18
+    }, {
+      "ts" : 1.7954934979283476E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 25.98
+    }, {
+      "ts" : 1.7954934989279115E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 25.93
+    }, {
+      "ts" : 1.7954934999276018E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 25.91
+    }, {
+      "ts" : 1.7954935009277034E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 22.83
+    }, {
+      "ts" : 1.795493501926967E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 19.54
+    }, {
+      "ts" : 1.7954935029265792E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 24.81
+    }, {
+      "ts" : 1.7954935039257734E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 24.93
+    }, {
+      "ts" : 1.7954935049273555E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 24.81
+    }, {
+      "ts" : 1.7954935059278154E9,
+      "entity" : "svc:front-end",
+      "metric" : "p95_ms",
+      "value" : 24.93
+    } ],
+    "events" : [ {
+      "ts" : 1.7954933759545934E9,
+      "entity" : "payment",
+      "from_state" : "RECOVERED",
+      "to_state" : "DOWN",
+      "reason" : "re-opened (flap #7): payment not responding to probes from 3/3 nodes"
+    }, {
+      "ts" : 1.7954933819525948E9,
+      "entity" : "front-end->orders",
+      "from_state" : "RECOVERED",
+      "to_state" : "DOWN",
+      "reason" : "re-opened (flap #8): communication failure front-end -> orders"
+    }, {
+      "ts" : 1.7954933819525948E9,
+      "entity" : "orders->payment",
+      "from_state" : "RECOVERED",
+      "to_state" : "DOWN",
+      "reason" : "re-opened (flap #7): communication failure orders -> payment"
+    }, {
+      "ts" : 1.7954934009392726E9,
+      "entity" : "svc:payment",
+      "from_state" : "DOWN",
+      "to_state" : "SUSPECTED",
+      "reason" : "payment unreachable only from node-3 (partial)"
+    }, {
+      "ts" : 1.7954934059389253E9,
+      "entity" : "edge:front-end->orders",
+      "from_state" : "DOWN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 449.0s: communication failure front-end -> orders"
+    }, {
+      "ts" : 1.7954934069385304E9,
+      "entity" : "svc:payment",
+      "from_state" : "SUSPECTED",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 459.0s: payment unreachable only from node-3 (partial)"
+    }, {
+      "ts" : 1.7954934069385304E9,
+      "entity" : "edge:orders->payment",
+      "from_state" : "DOWN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 453.0s: communication failure orders -> payment"
+    }, {
+      "ts" : 1.7954934069385304E9,
+      "entity" : "svc:payment",
+      "from_state" : "SUSPECTED",
+      "to_state" : "UP",
+      "reason" : ""
+    }, {
+      "ts" : 1.795493417943571E9,
+      "entity" : "orders",
+      "from_state" : "RECOVERED",
+      "to_state" : "WARN",
+      "reason" : "re-opened (flap #1): orders latency 430 ms (threshold 250 ms)"
+    }, {
+      "ts" : 1.795493417943571E9,
+      "entity" : "payment",
+      "from_state" : "RECOVERED",
+      "to_state" : "WARN",
+      "reason" : "re-opened (flap #1): payment latency 386 ms (threshold 250 ms)"
+    }, {
+      "ts" : 1.795493417943571E9,
+      "entity" : "front-end->orders",
+      "from_state" : "RECOVERED",
+      "to_state" : "WARN",
+      "reason" : "re-opened (flap #1): slow calls front-end -> orders: p95 430 ms"
+    }, {
+      "ts" : 1.795493417943571E9,
+      "entity" : "orders->payment",
+      "from_state" : "RECOVERED",
+      "to_state" : "WARN",
+      "reason" : "re-opened (flap #1): slow calls orders -> payment: p95 386 ms"
+    }, {
+      "ts" : 1.795493417943571E9,
+      "entity" : "svc:orders",
+      "from_state" : "UP",
+      "to_state" : "WARN",
+      "reason" : "orders latency 430 ms (threshold 250 ms)"
+    }, {
+      "ts" : 1.795493417943571E9,
+      "entity" : "svc:payment",
+      "from_state" : "UP",
+      "to_state" : "WARN",
+      "reason" : "payment latency 386 ms (threshold 250 ms)"
+    }, {
+      "ts" : 1.7954934239408906E9,
+      "entity" : "svc:orders",
+      "from_state" : "WARN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 72.0s: orders latency 430 ms (threshold 250 ms)"
+    }, {
+      "ts" : 1.7954934239408906E9,
+      "entity" : "svc:payment",
+      "from_state" : "WARN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 72.0s: payment latency 386 ms (threshold 250 ms)"
+    }, {
+      "ts" : 1.7954934239408906E9,
+      "entity" : "edge:front-end->orders",
+      "from_state" : "WARN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 72.0s: slow calls front-end -> orders: p95 430 ms"
+    }, {
+      "ts" : 1.7954934239408906E9,
+      "entity" : "edge:orders->payment",
+      "from_state" : "WARN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 72.0s: slow calls orders -> payment: p95 386 ms"
+    }, {
+      "ts" : 1.7954934239408906E9,
+      "entity" : "svc:orders",
+      "from_state" : "WARN",
+      "to_state" : "UP",
+      "reason" : ""
+    }, {
+      "ts" : 1.7954934239408906E9,
+      "entity" : "svc:payment",
+      "from_state" : "WARN",
+      "to_state" : "UP",
+      "reason" : ""
+    }, {
+      "ts" : 1.7954934439506881E9,
+      "entity" : "svc:catalogue",
+      "from_state" : "-",
+      "to_state" : "WARN",
+      "reason" : "incident opened: catalogue latency 903 ms (threshold 250 ms)"
+    }, {
+      "ts" : 1.7954934439506881E9,
+      "entity" : "edge:front-end->catalogue",
+      "from_state" : "-",
+      "to_state" : "WARN",
+      "reason" : "incident opened: slow calls front-end -> catalogue: p95 903 ms"
+    }, {
+      "ts" : 1.7954934439506881E9,
+      "entity" : "svc:catalogue",
+      "from_state" : "UP",
+      "to_state" : "WARN",
+      "reason" : "catalogue latency 903 ms (threshold 250 ms)"
+    }, {
+      "ts" : 1.7954934459496684E9,
+      "entity" : "svc:edge-router",
+      "from_state" : "-",
+      "to_state" : "WARN",
+      "reason" : "incident opened: edge-router latency 1207 ms (threshold 250 ms)"
+    }, {
+      "ts" : 1.7954934459496684E9,
+      "entity" : "svc:front-end",
+      "from_state" : "-",
+      "to_state" : "WARN",
+      "reason" : "incident opened: front-end latency 1206 ms (threshold 250 ms)"
+    }, {
+      "ts" : 1.7954934459496684E9,
+      "entity" : "edge:edge-router->front-end",
+      "from_state" : "-",
+      "to_state" : "WARN",
+      "reason" : "incident opened: slow calls edge-router -> front-end: p95 1206 ms"
+    }, {
+      "ts" : 1.7954934459496684E9,
+      "entity" : "edge:external->edge-router",
+      "from_state" : "-",
+      "to_state" : "WARN",
+      "reason" : "incident opened: slow calls external -> edge-router: p95 1207 ms"
+    }, {
+      "ts" : 1.7954934459496684E9,
+      "entity" : "svc:edge-router",
+      "from_state" : "UP",
+      "to_state" : "WARN",
+      "reason" : "edge-router latency 1207 ms (threshold 250 ms)"
+    }, {
+      "ts" : 1.7954934459496684E9,
+      "entity" : "svc:front-end",
+      "from_state" : "UP",
+      "to_state" : "WARN",
+      "reason" : "front-end latency 1206 ms (threshold 250 ms)"
+    }, {
+      "ts" : 1.7954934499430585E9,
+      "entity" : "catalogue",
+      "from_state" : "warning",
+      "to_state" : "critical",
+      "reason" : "escalated: catalogue latency 1045 ms (threshold 250 ms)"
+    }, {
+      "ts" : 1.7954934499430585E9,
+      "entity" : "front-end->catalogue",
+      "from_state" : "warning",
+      "to_state" : "critical",
+      "reason" : "escalated: slow calls front-end -> catalogue: p95 1045 ms"
+    }, {
+      "ts" : 1.7954934969289796E9,
+      "entity" : "svc:edge-router",
+      "from_state" : "WARN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 51.0s: edge-router latency 947 ms (threshold 250 ms)"
+    }, {
+      "ts" : 1.7954934969289796E9,
+      "entity" : "svc:front-end",
+      "from_state" : "WARN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 51.0s: front-end latency 613 ms (threshold 250 ms)"
+    }, {
+      "ts" : 1.7954934969289796E9,
+      "entity" : "edge:edge-router->front-end",
+      "from_state" : "WARN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 51.0s: slow calls edge-router -> front-end: p95 613 ms"
+    }, {
+      "ts" : 1.7954934969289796E9,
+      "entity" : "edge:external->edge-router",
+      "from_state" : "WARN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 51.0s: slow calls external -> edge-router: p95 947 ms"
+    }, {
+      "ts" : 1.7954934969289796E9,
+      "entity" : "svc:edge-router",
+      "from_state" : "WARN",
+      "to_state" : "UP",
+      "reason" : ""
+    }, {
+      "ts" : 1.7954934969289796E9,
+      "entity" : "svc:front-end",
+      "from_state" : "WARN",
+      "to_state" : "UP",
+      "reason" : ""
+    }, {
+      "ts" : 1.7954934979283476E9,
+      "entity" : "svc:catalogue",
+      "from_state" : "WARN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 54.0s: catalogue latency 601 ms (threshold 250 ms)"
+    }, {
+      "ts" : 1.7954934979283476E9,
+      "entity" : "edge:front-end->catalogue",
+      "from_state" : "WARN",
+      "to_state" : "RECOVERED",
+      "reason" : "recovered after 54.0s: slow calls front-end -> catalogue: p95 601 ms"
+    }, {
+      "ts" : 1.7954934979283476E9,
+      "entity" : "svc:catalogue",
+      "from_state" : "WARN",
+      "to_state" : "UP",
+      "reason" : ""
+    } ]
+  }
+}

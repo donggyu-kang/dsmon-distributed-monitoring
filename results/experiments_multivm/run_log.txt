@@ -1,0 +1,72 @@
+
+=== E5c_agent_stop #1: only the agent of vm-3 stops (workload healthy) - must NOT be reported as service outage
+  injected (stopped dsmon-agent-node-3)
+  detected after 3.79s: node-3 suspected: heartbeat lost
+  agent restarted
+  recovery detected 6.48s after the node/link came back
+  node-3 states: UP -> SUSPECTED -> UNREACHABLE -> UP
+  symptoms=0 unexpected=0 aftershock=0 -> /work/results/experiments_multivm/E5c_agent_stop_1.json
+
+=== E5c_agent_stop #2: only the agent of vm-3 stops (workload healthy) - must NOT be reported as service outage
+  injected (stopped dsmon-agent-node-3)
+  detected after 4.14s: node-3 suspected: heartbeat lost
+  agent restarted
+  recovery detected 7.04s after the node/link came back
+  node-3 states: UP -> SUSPECTED -> UNREACHABLE -> UP
+  symptoms=1 unexpected=0 aftershock=0 -> /work/results/experiments_multivm/E5c_agent_stop_2.json
+
+=== E5c_agent_stop #3: only the agent of vm-3 stops (workload healthy) - must NOT be reported as service outage
+  injected (stopped dsmon-agent-node-3)
+  detected after 4.16s: node-3 suspected: heartbeat lost
+  agent restarted
+  recovery detected 6.15s after the node/link came back
+  node-3 states: UP -> SUSPECTED -> UNREACHABLE -> UP
+  symptoms=0 unexpected=0 aftershock=0 -> /work/results/experiments_multivm/E5c_agent_stop_3.json
+
+=== E5b_partition #1: vm-3 network partition: iptables DROP to/from vm-1 and vm-2 (SSH kept)
+  injected (partitioned from 10.178.0.7 10.178.0.9 for 40s)
+  detected after 3.90s: node-3 suspected: heartbeat lost
+  healed by vm-3 at +40.23s
+  recovery detected 12.66s after the node/link came back
+  node-3 states: UP -> SUSPECTED -> DOWN -> UNREACHABLE -> DOWN -> UNREACHABLE -> UP
+  symptoms=6 unexpected=0 aftershock=1 -> /work/results/experiments_multivm/E5b_partition_1.json
+
+=== E5b_partition #2: vm-3 network partition: iptables DROP to/from vm-1 and vm-2 (SSH kept)
+  injected (partitioned from 10.178.0.7 10.178.0.9 for 40s)
+  detected after 3.47s: node-3 suspected: heartbeat lost
+  healed by vm-3 at +40.23s
+  recovery detected 5.23s after the node/link came back
+  node-3 states: UP -> SUSPECTED -> DOWN -> UP
+  symptoms=6 unexpected=0 aftershock=0 -> /work/results/experiments_multivm/E5b_partition_2.json
+
+=== E5b_partition #3: vm-3 network partition: iptables DROP to/from vm-1 and vm-2 (SSH kept)
+  injected (partitioned from 10.178.0.7 10.178.0.9 for 40s)
+  detected after 3.72s: node-3 suspected: heartbeat lost
+  healed by vm-3 at +40.23s
+  recovery detected 13.48s after the node/link came back
+  node-3 states: UP -> SUSPECTED -> DOWN -> UNREACHABLE -> DOWN -> UNREACHABLE -> UP
+  symptoms=6 unexpected=0 aftershock=0 -> /work/results/experiments_multivm/E5b_partition_3.json
+
+=== E5a_node_crash #1: vm-3 crash: kernel reset via sysrq 'b' (no shutdown, VM reboots by itself)
+  injected (crash scheduled)
+  detected after 4.27s: node-3 suspected: heartbeat lost
+  vm-3 back (SSH) 24.1s after the crash
+  recovery detected 12.14s after the node/link came back
+  node-3 states: UP -> SUSPECTED -> DOWN -> UP
+  symptoms=8 unexpected=0 aftershock=0 -> /work/results/experiments_multivm/E5a_node_crash_1.json
+
+=== E5a_node_crash #2: vm-3 crash: kernel reset via sysrq 'b' (no shutdown, VM reboots by itself)
+  injected (crash scheduled)
+  detected after 4.42s: node-3 suspected: heartbeat lost
+  vm-3 back (SSH) 24.5s after the crash
+  recovery detected 10.93s after the node/link came back
+  node-3 states: UP -> SUSPECTED -> DOWN -> UP
+  symptoms=8 unexpected=0 aftershock=1 -> /work/results/experiments_multivm/E5a_node_crash_2.json
+
+=== E5a_node_crash #3: vm-3 crash: kernel reset via sysrq 'b' (no shutdown, VM reboots by itself)
+  injected (crash scheduled)
+  detected after 4.40s: node-3 suspected: heartbeat lost
+  vm-3 back (SSH) 23.4s after the crash
+  recovery detected 9.97s after the node/link came back
+  node-3 states: UP -> SUSPECTED -> DOWN -> UP
+  symptoms=8 unexpected=0 aftershock=0 -> /work/results/experiments_multivm/E5a_node_crash_3.json

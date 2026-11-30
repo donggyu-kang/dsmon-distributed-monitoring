@@ -1,0 +1,18 @@
+# External user traffic (not part of the monitored cluster: no sim.node label).
+# Client-perceived quality is written to results/loadgen.csv every 5 s.
+name: dsload
+networks:
+  shop:
+    external: true
+    name: sockshop
+services:
+  loadgen:
+    build: ./loadgen
+    image: dsmon/loadgen:latest
+    environment: { TARGET: "http://edge-router", USERS: "4", THINK_S: "0.4" }
+    volumes: ["../results:/out"]
+    labels: { sim.role: loadgen }
+    restart: unless-stopped
+    networks:
+      shop:
+        ipv4_address: 172.30.0.230

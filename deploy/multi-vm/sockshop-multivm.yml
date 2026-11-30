@@ -1,0 +1,188 @@
+# ---------------------------------------------------------------------------
+# Multi-VM variant of target-app/docker-compose.yml (same images, limits and labels).
+# Differences: (1) every service belongs to a compose profile = its node, so each VM starts only its own
+# services:   docker compose -f sockshop-multivm.yml --profile node-2 up -d
+# (2) the network is the swarm-scoped attachable overlay "sockshop" (created once on the manager, see README).
+# ---------------------------------------------------------------------------
+name: sockshop
+
+x-node1: &node1
+  labels: { sim.node: node-1, sim.app: sockshop }
+  profiles: [node-1]
+x-node2: &node2
+  labels: { sim.node: node-2, sim.app: sockshop }
+  profiles: [node-2]
+x-node3: &node3
+  labels: { sim.node: node-3, sim.app: sockshop }
+  profiles: [node-3]
+
+# JDK 8u111 in these images is not container-aware: it sizes GC/JIT thread pools from the
+# host's 22 CPUs, gets CFS-throttled inside a 2-core quota and young-GC pauses balloon to
+# seconds (found by DSMon: periodic probe timeouts + cpu_throttled_pct). Size them to the limit.
+x-java-env: &java_env
+  JAVA_OPTS: -Xms64m -Xmx256m -XX:+UseG1GC -XX:ParallelGCThreads=2 -XX:ConcGCThreads=1 -XX:CICompilerCount=2 -Djava.security.egd=file:/dev/urandom -Dspring.zipkin.enabled=false
+
+networks:
+  shop:
+    external: true
+    name: sockshop
+
+services:
+  # ------------------------------ node-1 ------------------------------
+  edge-router:
+    <<: *node1
+    image: weaveworksdemos/edge-router:0.1.1
+    ports: ["8079:80"]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE, CHOWN, SETGID, SETUID, DAC_OVERRIDE]
+    tmpfs: ["/var/run:rw,noexec,nosuid"]
+    cpus: 1.0
+    mem_limit: 256m
+    restart: unless-stopped
+    networks: [shop]
+  front-end:
+    <<: *node1
+    image: weaveworksdemos/front-end:0.3.12
+    cap_drop: [ALL]
+    read_only: true
+    cpus: 1.0
+    mem_limit: 512m
+    restart: unless-stopped
+    networks: [shop]
+  catalogue:
+    <<: *node1
+    image: weaveworksdemos/catalogue:0.3.5
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    read_only: true
+    cpus: 1.0
+    mem_limit: 256m
+    restart: unless-stopped
+    networks: [shop]
+  catalogue-db:
+    <<: *node1
+    image: weaveworksdemos/catalogue-db:0.3.0
+    environment:
+      MYSQL_ROOT_PASSWORD: fake_password
+      MYSQL_DATABASE: socksdb
+    cpus: 1.0
+    mem_limit: 512m
+    restart: unless-stopped
+    networks: [shop]
+  user:
+    <<: *node1
+    image: weaveworksdemos/user:0.4.4
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    read_only: true
+    environment:
+      MONGO_HOST: user-db:27017
+    cpus: 1.0
+    mem_limit: 256m
+    restart: unless-stopped
+    networks: [shop]
+  user-db:
+    <<: *node1
+    image: weaveworksdemos/user-db:0.4.0
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETGID, SETUID]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid"]
+    cpus: 1.0
+    mem_limit: 512m
+    restart: unless-stopped
+    networks: [shop]
+
+  # ------------------------------ node-2 ------------------------------
+  carts:
+    <<: *node2
+    image: weaveworksdemos/carts:0.4.8
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid"]
+    environment: *java_env
+    cpus: 2.0
+    mem_limit: 1g
+    restart: unless-stopped
+    networks: [shop]
+  carts-db:
+    <<: *node2
+    image: mongo:3.4
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETGID, SETUID]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid"]
+    cpus: 1.0
+    mem_limit: 512m
+    restart: unless-stopped
+    networks: [shop]
+  orders:
+    <<: *node2
+    image: weaveworksdemos/orders:0.4.7
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid"]
+    environment: *java_env
+    cpus: 2.0
+    mem_limit: 1g
+    restart: unless-stopped
+    networks: [shop]
+  orders-db:
+    <<: *node2
+    image: mongo:3.4
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETGID, SETUID]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid"]
+    cpus: 1.0
+    mem_limit: 512m
+    restart: unless-stopped
+    networks: [shop]
+
+  # ------------------------------ node-3 ------------------------------
+  shipping:
+    <<: *node3
+    image: weaveworksdemos/shipping:0.4.8
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid"]
+    environment: *java_env
+    cpus: 2.0
+    mem_limit: 1g
+    restart: unless-stopped
+    networks: [shop]
+  queue-master:
+    <<: *node3
+    image: weaveworksdemos/queue-master:0.3.1
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid"]
+    environment: *java_env
+    cpus: 2.0
+    mem_limit: 1g
+    restart: unless-stopped
+    networks: [shop]
+  rabbitmq:
+    <<: *node3
+    image: rabbitmq:3.6.8
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETGID, SETUID, DAC_OVERRIDE]
+    read_only: true
+    cpus: 1.0
+    mem_limit: 512m
+    restart: unless-stopped
+    networks: [shop]
+  payment:
+    <<: *node3
+    image: weaveworksdemos/payment:0.4.3
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    read_only: true
+    cpus: 1.0
+    mem_limit: 256m
+    restart: unless-stopped
+    networks: [shop]

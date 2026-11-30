@@ -1,0 +1,65 @@
+# ---------------------------------------------------------------------------
+# DSMon monitoring stack (Java 21): one Collector (+ Detection Engine + dashboard host) and one Agent per node.
+# The target application (target-app/docker-compose.yml) creates the network "sockshop"; this stack joins it.
+#   docker compose -f monitor/docker-compose.yml up -d --build
+# ---------------------------------------------------------------------------
+name: dsmon
+
+networks:
+  shop:
+    external: true
+    name: sockshop
+
+# Agent: same container settings on every node. init: true -> tini reaps the tcpdump children.
+# Fixed IPs far outside the Sock Shop range: a dynamically assigned address could take the fixed IP of a STOPPED
+# Sock Shop container, and that container could then never start again ("Address already in use").
+x-agent: &agent
+  build: ./agent
+  image: dsmon/agent:latest
+  pid: host            # see container PIDs -> /proc/<pid>/{net,ns}
+  privileged: true     # nsenter into container netns + tcpdump raw capture
+  init: true
+  restart: unless-stopped
+  volumes:
+    - /var/run/docker.sock:/var/run/docker.sock:ro   # runtime metadata (read-only)
+    - /sys/fs/cgroup:/host/cgroup:ro                 # cgroup v2 accounting
+
+services:
+  collector:
+    build: ./collector
+    image: dsmon/collector:latest
+    ports: ["8080:8080"]
+    volumes:
+      - dsmon-store:/data
+      - ./dashboard:/app/static:ro       # One-Screen Dashboard + Service Map (static files served by the collector)
+    labels: { sim.node: control, sim.role: monitor }
+    environment:
+      CLUSTER_NAME: sockshop-sim
+      DB_PATH: /data/monitor.db
+      STATIC_DIR: /app/static
+    restart: unless-stopped
+    networks:
+      shop:
+        ipv4_address: 172.30.0.200
+
+  agent-1:
+    <<: *agent
+    environment: { NODE_NAME: node-1, AGENT_ID: agent-1, COLLECTOR_URL: "http://collector:8080",
+                   PROBE_INTERVAL: "${PROBE_INTERVAL:-2}", REPORT_INTERVAL: "${REPORT_INTERVAL:-2}" }
+    labels: { sim.node: node-1, sim.role: monitor }
+    networks: { shop: { ipv4_address: 172.30.0.201 } }
+  agent-2:
+    <<: *agent
+    environment: { NODE_NAME: node-2, AGENT_ID: agent-2, COLLECTOR_URL: "http://collector:8080",
+                   PROBE_INTERVAL: "${PROBE_INTERVAL:-2}", REPORT_INTERVAL: "${REPORT_INTERVAL:-2}" }
+    labels: { sim.node: node-2, sim.role: monitor }
+    networks: { shop: { ipv4_address: 172.30.0.202 } }
+  agent-3:
+    <<: *agent
+    environment: { NODE_NAME: node-3, AGENT_ID: agent-3, COLLECTOR_URL: "http://collector:8080",
+                   PROBE_INTERVAL: "${PROBE_INTERVAL:-2}", REPORT_INTERVAL: "${REPORT_INTERVAL:-2}" }
+    labels: { sim.node: node-3, sim.role: monitor }
+    networks: { shop: { ipv4_address: 172.30.0.203 } }
+
+volumes:
+  dsmon-store:
